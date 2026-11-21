@@ -1,0 +1,37 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "druglink"
+version = "0.1.0"
+description = "Drug-drug interaction extraction on the DDI 2013 corpus: fine-tuned encoders vs. prompted LLMs."
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = [
+    "pandas",
+    "numpy",
+    "scikit-learn",
+    "statsmodels",
+    "pydantic>=2",
+    "pyyaml",
+    "matplotlib",
+    "tqdm",
+    "tabulate",
+]
+
+[project.optional-dependencies]
+dev = ["pytest", "ruff"]
+# Teammate extras only. The druglink package never imports these.
+bert = ["torch", "transformers", "datasets", "accelerate"]
+llm = ["torch", "transformers", "accelerate"]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"

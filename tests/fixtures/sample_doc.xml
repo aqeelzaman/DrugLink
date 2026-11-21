@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<document id="DDI-DrugBank.d1">
+    <sentence id="DDI-DrugBank.d1.s0" text="Aspirin increases the effect of warfarin.">
+        <entity id="DDI-DrugBank.d1.s0.e0" charOffset="0-6" type="drug" text="Aspirin"/>
+        <entity id="DDI-DrugBank.d1.s0.e1" charOffset="32-39" type="drug" text="warfarin"/>
+        <pair id="DDI-DrugBank.d1.s0.p0" e1="DDI-DrugBank.d1.s0.e0" e2="DDI-DrugBank.d1.s0.e1" ddi="true" type="effect"/>
+    </sentence>
+    <sentence id="DDI-DrugBank.d1.s1" text="Mu-selective and delta-selective opioids may interact with Tylenol.">
+        <entity id="DDI-DrugBank.d1.s1.e0" charOffset="0-11;33-39" type="group" text="Mu-selective opioids"/>
+        <entity id="DDI-DrugBank.d1.s1.e1" charOffset="17-39" type="group" text="delta-selective opioids"/>
+        <entity id="DDI-DrugBank.d1.s1.e2" charOffset="59-65" type="brand" text="Tylenol"/>
+        <pair id="DDI-DrugBank.d1.s1.p0" e1="DDI-DrugBank.d1.s1.e0" e2="DDI-DrugBank.d1.s1.e1" ddi="false"/>
+        <pair id="DDI-DrugBank.d1.s1.p1" e1="DDI-DrugBank.d1.s1.e0" e2="DDI-DrugBank.d1.s1.e2" ddi="true" type="int"/>
+        <pair id="DDI-DrugBank.d1.s1.p2" e1="DDI-DrugBank.d1.s1.e1" e2="DDI-DrugBank.d1.s1.e2" ddi="true"/>
+    </sentence>
+    <sentence id="DDI-DrugBank.d1.s2" text="No drugs here.">
+    </sentence>
+</document>

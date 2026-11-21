@@ -1,0 +1,23 @@
+# Paths are relative to the repo root; druglink.config resolves them to absolute paths.
+paths:
+  raw_dir: data/raw
+  processed_dir: data/processed
+  sample_dir: data/sample
+  preds_dir: preds
+  runs_dir: runs
+  results_dir: results
+  figures_dir: reports/figures
+
+seed: 42
+
+split:
+  n_folds: 10
+  dev_fold: 0
+
+labels:
+  positive: [mechanism, effect, advise, int]
+  negative: none
+
+cost:
+  gpu_hourly_usd:
+    default: 0.0
