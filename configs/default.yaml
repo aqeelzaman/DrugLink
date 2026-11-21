@@ -12,7 +12,7 @@ seed: 42
 
 split:
   n_folds: 10
-  dev_fold: 0
+  dev_fold: 9
 
 labels:
   positive: [mechanism, effect, advise, int]

@@ -20,6 +20,22 @@ pytest -q
 
 Teammates can install their extras with `pip install -e ".[bert]"` or `pip install -e ".[llm]"`.
 
+## Using the data
+
+The full format is in [`docs/data_contract.md`](docs/data_contract.md). After `pip install -e .`:
+
+```python
+from druglink.data.loaders import load_split, load_label_maps
+from druglink.data.marking import mark_entities
+
+train = load_split("train")              # also "dev", "test", or "sample" (30 rows, 6 per label)
+label2id, id2label = load_label_maps()   # fixed order: mechanism, effect, advise, int, none
+r = train.iloc[0]
+text = mark_entities(r.sentence, r.e1_span, r.e2_span, "tags")   # "<e1>A</e1> ... <e2>B</e2>"
+```
+
+Use style `"blind"` to replace the drugs with `@DRUG1$` and `@DRUG2$` instead. Spans are `[start, end)` character offsets, so both methods mark exactly the same text. Use `train` and `dev` for training, tuning, and choosing prompts or few-shot examples. **Never use `test` for any of these.**
+
 ## Team
 
 | Member | Owns | Folder |
