@@ -1,0 +1,100 @@
+import argparse, time
+import numpy as np, torch
+from torch.utils.data import DataLoader, Dataset
+from transformers import (AutoTokenizer, AutoModelForSequenceClassification,
+                          DataCollatorWithPadding, get_linear_schedule_with_warmup)
+from sklearn.metrics import f1_score, classification_report
+from druglink.data.loaders import load_split, load_label_maps
+from druglink.data.marking import mark_entities
+
+MODEL = "microsoft/BiomedNLP-BiomedBERT-base-uncased-abstract-fulltext"
+POSITIVE = ["mechanism", "effect", "advise", "int"]
+
+p = argparse.ArgumentParser()
+p.add_argument("--epochs", type=int, default=3)
+p.add_argument("--lr", type=float, default=2e-5)
+p.add_argument("--bs", type=int, default=16)
+p.add_argument("--seed", type=int, default=1)
+p.add_argument("--class_weights", action="store_true")
+p.add_argument("--limit", type=int, default=None)      # subsample train - test
+p.add_argument("--dev_limit", type=int, default=None)  # subsample dev - test
+p.add_argument("--patience", type=int, default=2)
+args = p.parse_args()
+
+torch.manual_seed(args.seed); np.random.seed(args.seed)
+device = "cuda" if torch.cuda.is_available() else "mps" if torch.backends.mps.is_available() else "cpu"
+label2id, id2label = load_label_maps()
+pos_ids = [label2id[l] for l in POSITIVE]
+
+tok = AutoTokenizer.from_pretrained(MODEL)
+tok.add_special_tokens({"additional_special_tokens": ["<e1>", "</e1>", "<e2>", "</e2>"]})
+model = AutoModelForSequenceClassification.from_pretrained(MODEL, num_labels=len(label2id))
+model.resize_token_embeddings(len(tok))
+model.to(device)
+
+class PairDS(Dataset):
+    def __init__(self, df):
+        texts = [mark_entities(r.sentence, r.e1_span, r.e2_span, "tags") for r in df.itertuples()]
+        enc = tok(texts, truncation=True, max_length=512)
+        self.items = [{"input_ids": enc["input_ids"][i], "attention_mask": enc["attention_mask"][i],
+                       "labels": label2id[l]} for i, l in enumerate(df["label"])]
+    def __len__(self): return len(self.items)
+    def __getitem__(self, i): return self.items[i]
+
+def subsample(df, n):
+    return df if n is None or n >= len(df) else df.sample(n, random_state=args.seed)
+
+train_df = subsample(load_split("train"), args.limit)
+dev_df = subsample(load_split("dev"), args.dev_limit)
+collate = DataCollatorWithPadding(tok)
+train_dl = DataLoader(PairDS(train_df), batch_size=args.bs, shuffle=True, collate_fn=collate)
+dev_dl = DataLoader(PairDS(dev_df), batch_size=64, collate_fn=collate)
+
+weights = None
+if args.class_weights: 
+    counts = np.bincount([label2id[l] for l in train_df["label"]], minlength=len(label2id))
+    w = 1.0 / np.sqrt(np.maximum(counts, 1)); w = w / w.mean()
+    weights = torch.tensor(w, dtype=torch.float, device=device)
+loss_fn = torch.nn.CrossEntropyLoss(weight=weights)
+
+opt = torch.optim.AdamW(model.parameters(), lr=args.lr, weight_decay=0.01)
+steps = len(train_dl) * args.epochs
+sched = get_linear_schedule_with_warmup(opt, int(0.1 * steps), steps)
+use_amp = device == "cuda"
+
+def evaluate():
+    model.eval(); preds, golds = [], []
+    with torch.no_grad():
+        for b in dev_dl:
+            b = {k: v.to(device) for k, v in b.items()}
+            with torch.autocast("cuda", dtype=torch.float16, enabled=use_amp):
+                logits = model(input_ids=b["input_ids"], attention_mask=b["attention_mask"]).logits
+            preds += logits.argmax(-1).tolist(); golds += b["labels"].tolist()
+    return golds, preds
+
+best, bad, t0 = -1.0, 0, time.time()
+for epoch in range(args.epochs):
+    model.train()
+    for b in train_dl:
+        b = {k: v.to(device) for k, v in b.items()}
+        with torch.autocast("cuda", dtype=torch.float16, enabled=use_amp):
+            logits = model(input_ids=b["input_ids"], attention_mask=b["attention_mask"]).logits
+        loss = loss_fn(logits.float(), b["labels"])
+        loss.backward()
+        torch.nn.utils.clip_grad_norm_(model.parameters(), 1.0)
+        opt.step(); sched.step(); opt.zero_grad()
+    golds, preds = evaluate()
+    f1 = f1_score(golds, preds, labels=pos_ids, average="micro")
+    print(f"epoch {epoch+1}: loss {loss.item():.3f} | dev micro-F1 (4 positive labels) {f1:.4f}")
+    if f1 > best:
+        best, bad = f1, 0
+        torch.save(model.state_dict(), "bert/checkpoints/best.pt")
+    else:
+        bad += 1
+        if bad >= args.patience: break
+
+print(f"train time: {time.time() - t0:.0f}s | best dev micro-F1: {best:.4f}")
+model.load_state_dict(torch.load("bert/checkpoints/best.pt"))
+golds, preds = evaluate()
+names = [id2label[i] for i in range(len(label2id))]
+print(classification_report(golds, preds, labels=list(range(len(label2id))), target_names=names, zero_division=0))
