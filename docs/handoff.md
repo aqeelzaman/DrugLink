@@ -98,13 +98,33 @@ Times are wall-clock seconds. Record them honestly, because they feed the cost t
 | Sania | `pubmedbert_finetune_seed1`, `seed2`, `seed3` (3 seeds) |
 | Ishwarya | `{model}_zeroshot_seed0`, `{model}_fewshot{k}_seed0` (for example `llama3-8b_fewshot5_seed0`) |
 
-A validator script (`scripts/validate_preds.py`) is coming in Phase 2.4. Run it on your file before you commit.
+**3. Dev predictions (optional):** if you want your dev results in the comparison tables, put them in `preds/dev/` with the **same file name** as the test file, for example `preds/dev/llama3-8b_zeroshot_seed0.csv`. Dev files need no run file. (Ishwarya: `llm/outputs/llama3-8b_zeroshot_dev.csv` can go there as `preds/dev/llama3-8b_zeroshot_seed0.csv` once its format checks out.)
+
+**Before you commit, run the validator** on every prediction file:
+
+```bash
+python scripts/validate_preds.py preds/pubmedbert_finetune_seed1.csv
+python scripts/validate_preds.py preds/dev/llama3-8b_zeroshot_seed0.csv --split dev
+```
+
+It prints `OK` or lists every problem (missing or extra `pair_id`s, duplicates, bad labels, bad run file) and exits with an error. It also warns if a test file has no run file yet.
+
+**Use the same `hardware` string in every run** (for example always `"1x T4 16GB"`). The cost table looks up the GPU price by that exact name. Tell Aqeel your hardware and its hourly price so it can be added to `configs/default.yaml`.
+
+**Check your scores yourself** (optional):
+
+```bash
+python scripts/evaluate.py preds/pubmedbert_finetune_seed1.csv           # test
+python scripts/evaluate.py preds/dev/llama3-8b_zeroshot_seed0.csv --split dev
+```
+
+This prints micro P/R/F1, macro F1, accuracy, per-class scores, and the confusion matrix, using the same code as the final tables.
 
 ## 6. Rules
 
 1. **Never use the test set for tuning, prompt design, or picking few-shot examples.** Use train and dev only. Look at test only to produce final predictions.
 2. **Do not edit anything outside your own folder** (`bert/` or `llm/`). If you need a change in `druglink`, a data file, or the contract, ask Aqeel. Format changes need the whole team to agree.
-3. **Commit your prediction and run files** to `preds/` and `runs/`, so the evaluation can be rebuilt with one command.
+3. **Commit your prediction and run files** to `preds/` and `runs/`, so the evaluation can be rebuilt with one command (`python scripts/compare.py`).
 
 ## 7. Things in the data that may surprise you
 
@@ -131,6 +151,7 @@ A validator script (`scripts/validate_preds.py`) is coming in Phase 2.4. Run it 
 
 ## 9. Status and who to ask
 
-- **Done:** corpus parsing, the data contract, the train/dev/test files, data statistics, and the loading and marking helpers.
-- **Next (Aqeel):** the prediction validator, metrics, and simple baselines (Phase 2.4). Then scoring, significance tests, cost tables, and error analysis in Weeks 3 and 4.
+- **Done:** corpus parsing, the data contract, the train/dev/test files, data statistics, the loading and marking helpers, the prediction validator, metrics, baselines, and the full scoring pipeline (seed averages, McNemar's test with Holm correction, cost, and results tables).
+- **Baselines for reference** (test micro-F1): all-`none` 0.0000, always-`effect` 0.1075, random by train label mix 0.0375. Any real model should beat these easily.
+- **Next (Aqeel):** error analysis, the `int` rare-class analysis, and figures (Week 4). These run on your committed prediction files, so the sooner they are on `main`, the better.
 - **Questions about data, formats, or evaluation:** ask Aqeel. Please flag anything in the data that looks wrong rather than working around it.

@@ -1,0 +1,4 @@
+method,setting,f1_mechanism_mean,f1_mechanism_std,f1_effect_mean,f1_effect_std,f1_advise_mean,f1_advise_std,f1_int_mean,f1_int_std,n_seeds
+baseline,allnone,0.0,,0.0,,0.0,,0.0,,1
+baseline,majoritypos,0.0,,0.11595197255574614,,0.0,,0.0,,1
+baseline,random,0.0390625,,0.06626506024096386,,0.03550295857988166,,0.046511627906976744,,1
