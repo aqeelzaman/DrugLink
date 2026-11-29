@@ -1,0 +1,12 @@
+{
+  "method": "baseline",
+  "setting": "majoritypos",
+  "seed": 0,
+  "split": "test",
+  "n_examples": 5716,
+  "train_time_sec": 0.0,
+  "infer_time_sec": 0.0,
+  "hardware": "cpu",
+  "gpu_count": 0,
+  "notes": "sanity-check baseline"
+}

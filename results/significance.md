@@ -1,0 +1,5 @@
+| method_a   | setting_a   |   seed_a | method_b   | setting_b   |   seed_b |   both_correct |   a_only_correct |   b_only_correct |   both_wrong |   statistic |   p_value | test           |    p_holm |   significant_holm |
+|:-----------|:------------|---------:|:-----------|:------------|---------:|---------------:|-----------------:|-----------------:|-------------:|------------:|----------:|:---------------|----------:|-------------------:|
+| baseline   | allnone     |        0 | baseline   | majoritypos |        0 |              0 |             4737 |              360 |          619 |   3756.9896 |         0 | chi2-corrected |         0 |               True |
+| baseline   | allnone     |        0 | baseline   | random      |       42 |           4029 |              708 |               34 |          945 |    610.4164 | 9.08e-135 | chi2-corrected | 9.08e-135 |               True |
+| baseline   | majoritypos |        0 | baseline   | random      |       42 |             13 |              347 |             4050 |         1306 |   3116.8533 |         0 | chi2-corrected |         0 |               True |
