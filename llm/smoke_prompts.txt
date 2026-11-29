@@ -1,0 +1,450 @@
+===== DDI-DrugBank.d124.s26.p94 | gold=none =====
+You are classifying drug-drug interactions. Below is a sentence from a drug label or a biomedical abstract. Two drugs in it are marked: the first with <e1></e1> and the second with <e2></e2>. Decide which one label best describes the relationship between these two marked drugs only, ignoring any other drugs in the sentence.
+
+Labels:
+mechanism: the sentence describes a pharmacokinetic interaction, i.e. one drug changes how the other is absorbed, distributed, metabolized, or excreted (for example, changed plasma levels or blocked enzyme metabolism).
+effect: the sentence describes the effect or clinical outcome of the interaction (for example, increased risk of bleeding, enhanced sedation, or toxicity), without a pharmacokinetic explanation.
+advise: the sentence gives a recommendation or warning about using the two drugs together (for example, "should not be combined", "use with caution", "monitor closely", "adjust the dose").
+int: the sentence says the two drugs interact but gives no detail about how or what happens.
+none: the sentence does not state an interaction between the two marked drugs, even if both are mentioned.
+
+Sentence: Although specific studies have not been performed, coadministration with drugs that are mainly metabolized by CYP3A4 (eg, calcium channel blockers, dapsone, disopyramide, quinine, amiodarone, quinidine, warfarin, <e1>tacrolimus</e1>, cyclosporine, ergot derivatives, pimozide, <e2>carbamazepine</e2>, fentanyl, alfentanyl, alprazolam, and triazolam) may have elevated plasma concentrations when coadministered with saquinavir;
+
+Answer with exactly one label: mechanism, effect, advise, int, or none.
+Answer:
+
+===== DDI-DrugBank.d13.s0.p42 | gold=none =====
+You are classifying drug-drug interactions. Below is a sentence from a drug label or a biomedical abstract. Two drugs in it are marked: the first with <e1></e1> and the second with <e2></e2>. Decide which one label best describes the relationship between these two marked drugs only, ignoring any other drugs in the sentence.
+
+Labels:
+mechanism: the sentence describes a pharmacokinetic interaction, i.e. one drug changes how the other is absorbed, distributed, metabolized, or excreted (for example, changed plasma levels or blocked enzyme metabolism).
+effect: the sentence describes the effect or clinical outcome of the interaction (for example, increased risk of bleeding, enhanced sedation, or toxicity), without a pharmacokinetic explanation.
+advise: the sentence gives a recommendation or warning about using the two drugs together (for example, "should not be combined", "use with caution", "monitor closely", "adjust the dose").
+int: the sentence says the two drugs interact but gives no detail about how or what happens.
+none: the sentence does not state an interaction between the two marked drugs, even if both are mentioned.
+
+Sentence: Drug Interactions: Flupenthixol may interact with some drugs, like Monoamine oxidase inhibitors (MAOI): MAOI could theoretically affect <e1>flupenthixol</e1> pharmacodynamics - Arecoline - Eproxindine - Ethanol: Flupenthixol and Ethanol cause additive CNS depression - <e2>Tricyclic antidepressants</e2>: Flupenthixol increases the effect of Tricyclic antidepressants
+
+Answer with exactly one label: mechanism, effect, advise, int, or none.
+Answer:
+
+===== DDI-DrugBank.d144.s1.p17 | gold=advise =====
+You are classifying drug-drug interactions. Below is a sentence from a drug label or a biomedical abstract. Two drugs in it are marked: the first with <e1></e1> and the second with <e2></e2>. Decide which one label best describes the relationship between these two marked drugs only, ignoring any other drugs in the sentence.
+
+Labels:
+mechanism: the sentence describes a pharmacokinetic interaction, i.e. one drug changes how the other is absorbed, distributed, metabolized, or excreted (for example, changed plasma levels or blocked enzyme metabolism).
+effect: the sentence describes the effect or clinical outcome of the interaction (for example, increased risk of bleeding, enhanced sedation, or toxicity), without a pharmacokinetic explanation.
+advise: the sentence gives a recommendation or warning about using the two drugs together (for example, "should not be combined", "use with caution", "monitor closely", "adjust the dose").
+int: the sentence says the two drugs interact but gives no detail about how or what happens.
+none: the sentence does not state an interaction between the two marked drugs, even if both are mentioned.
+
+Sentence: If treatment with inhibitors of CYP3A4 activity (such as ketoconazole, intraconazole, ritonavir, <e1>indinavir</e1>, saquinavir, erythromycin, etc.) is indicated, reduction of the <e2>budesonide</e2> dose should be considered.
+
+Answer with exactly one label: mechanism, effect, advise, int, or none.
+Answer:
+
+===== DDI-DrugBank.d267.s5.p3 | gold=effect =====
+You are classifying drug-drug interactions. Below is a sentence from a drug label or a biomedical abstract. Two drugs in it are marked: the first with <e1></e1> and the second with <e2></e2>. Decide which one label best describes the relationship between these two marked drugs only, ignoring any other drugs in the sentence.
+
+Labels:
+mechanism: the sentence describes a pharmacokinetic interaction, i.e. one drug changes how the other is absorbed, distributed, metabolized, or excreted (for example, changed plasma levels or blocked enzyme metabolism).
+effect: the sentence describes the effect or clinical outcome of the interaction (for example, increased risk of bleeding, enhanced sedation, or toxicity), without a pharmacokinetic explanation.
+advise: the sentence gives a recommendation or warning about using the two drugs together (for example, "should not be combined", "use with caution", "monitor closely", "adjust the dose").
+int: the sentence says the two drugs interact but gives no detail about how or what happens.
+none: the sentence does not state an interaction between the two marked drugs, even if both are mentioned.
+
+Sentence: Other drugs which may enhance the neuromuscular blocking action of nondepolarizing agents such as <e1>NUROMAX</e1> include certain antibiotics (e. g., aminoglycosides, tetracyclines, <e2>bacitracin</e2>, polymyxins, lincomycin, clindamycin, colistin, and sodium colistimethate), magnesium salts, lithium, local anesthetics, procainamide, and quinidine.
+
+Answer with exactly one label: mechanism, effect, advise, int, or none.
+Answer:
+
+===== DDI-DrugBank.d270.s39.p2 | gold=advise =====
+You are classifying drug-drug interactions. Below is a sentence from a drug label or a biomedical abstract. Two drugs in it are marked: the first with <e1></e1> and the second with <e2></e2>. Decide which one label best describes the relationship between these two marked drugs only, ignoring any other drugs in the sentence.
+
+Labels:
+mechanism: the sentence describes a pharmacokinetic interaction, i.e. one drug changes how the other is absorbed, distributed, metabolized, or excreted (for example, changed plasma levels or blocked enzyme metabolism).
+effect: the sentence describes the effect or clinical outcome of the interaction (for example, increased risk of bleeding, enhanced sedation, or toxicity), without a pharmacokinetic explanation.
+advise: the sentence gives a recommendation or warning about using the two drugs together (for example, "should not be combined", "use with caution", "monitor closely", "adjust the dose").
+int: the sentence says the two drugs interact but gives no detail about how or what happens.
+none: the sentence does not state an interaction between the two marked drugs, even if both are mentioned.
+
+Sentence: A dose increase of lopinavir/<e1>ritonavir</e1> to 533/133 mg twice daily with food isrecommended in combination with <e2>nevirapine</e2>.
+
+Answer with exactly one label: mechanism, effect, advise, int, or none.
+Answer:
+
+===== DDI-DrugBank.d277.s12.p9 | gold=mechanism =====
+You are classifying drug-drug interactions. Below is a sentence from a drug label or a biomedical abstract. Two drugs in it are marked: the first with <e1></e1> and the second with <e2></e2>. Decide which one label best describes the relationship between these two marked drugs only, ignoring any other drugs in the sentence.
+
+Labels:
+mechanism: the sentence describes a pharmacokinetic interaction, i.e. one drug changes how the other is absorbed, distributed, metabolized, or excreted (for example, changed plasma levels or blocked enzyme metabolism).
+effect: the sentence describes the effect or clinical outcome of the interaction (for example, increased risk of bleeding, enhanced sedation, or toxicity), without a pharmacokinetic explanation.
+advise: the sentence gives a recommendation or warning about using the two drugs together (for example, "should not be combined", "use with caution", "monitor closely", "adjust the dose").
+int: the sentence says the two drugs interact but gives no detail about how or what happens.
+none: the sentence does not state an interaction between the two marked drugs, even if both are mentioned.
+
+Sentence: Phenobarbital (Primidone): Population pharmacokinetic analyses indicate that <e1>tiagabine</e1> clearance is 60% greater in patients taking <e2>phenobarbital</e2> (primidone) with or without other enzyme-inducing AEDs.
+
+Answer with exactly one label: mechanism, effect, advise, int, or none.
+Answer:
+
+===== DDI-DrugBank.d299.s6.p27 | gold=effect =====
+You are classifying drug-drug interactions. Below is a sentence from a drug label or a biomedical abstract. Two drugs in it are marked: the first with <e1></e1> and the second with <e2></e2>. Decide which one label best describes the relationship between these two marked drugs only, ignoring any other drugs in the sentence.
+
+Labels:
+mechanism: the sentence describes a pharmacokinetic interaction, i.e. one drug changes how the other is absorbed, distributed, metabolized, or excreted (for example, changed plasma levels or blocked enzyme metabolism).
+effect: the sentence describes the effect or clinical outcome of the interaction (for example, increased risk of bleeding, enhanced sedation, or toxicity), without a pharmacokinetic explanation.
+advise: the sentence gives a recommendation or warning about using the two drugs together (for example, "should not be combined", "use with caution", "monitor closely", "adjust the dose").
+int: the sentence says the two drugs interact but gives no detail about how or what happens.
+none: the sentence does not state an interaction between the two marked drugs, even if both are mentioned.
+
+Sentence: Selective Serotonin Reuptake Inhibitors (SSRIs): SSRIs (e.g., fluoxetine, fluvoxamine, paroxetine, <e1>sertraline</e1>) have been rarely reported to cause weakness, hyperreflexia, and incoordination when coadministered with <e2>5-HT1 agonists</e2>.
+
+Answer with exactly one label: mechanism, effect, advise, int, or none.
+Answer:
+
+===== DDI-DrugBank.d314.s1.p4 | gold=advise =====
+You are classifying drug-drug interactions. Below is a sentence from a drug label or a biomedical abstract. Two drugs in it are marked: the first with <e1></e1> and the second with <e2></e2>. Decide which one label best describes the relationship between these two marked drugs only, ignoring any other drugs in the sentence.
+
+Labels:
+mechanism: the sentence describes a pharmacokinetic interaction, i.e. one drug changes how the other is absorbed, distributed, metabolized, or excreted (for example, changed plasma levels or blocked enzyme metabolism).
+effect: the sentence describes the effect or clinical outcome of the interaction (for example, increased risk of bleeding, enhanced sedation, or toxicity), without a pharmacokinetic explanation.
+advise: the sentence gives a recommendation or warning about using the two drugs together (for example, "should not be combined", "use with caution", "monitor closely", "adjust the dose").
+int: the sentence says the two drugs interact but gives no detail about how or what happens.
+none: the sentence does not state an interaction between the two marked drugs, even if both are mentioned.
+
+Sentence: Amphotericin B injection and potassium-depleting agents: When <e1>corticosteroids</e1> are administered concomitantly with potassium-depleting agents (e.g., amphotericin B, <e2>diuretics</e2>), patients should be observed closely for development of hypokalemia.
+
+Answer with exactly one label: mechanism, effect, advise, int, or none.
+Answer:
+
+===== DDI-DrugBank.d334.s19.p2 | gold=effect =====
+You are classifying drug-drug interactions. Below is a sentence from a drug label or a biomedical abstract. Two drugs in it are marked: the first with <e1></e1> and the second with <e2></e2>. Decide which one label best describes the relationship between these two marked drugs only, ignoring any other drugs in the sentence.
+
+Labels:
+mechanism: the sentence describes a pharmacokinetic interaction, i.e. one drug changes how the other is absorbed, distributed, metabolized, or excreted (for example, changed plasma levels or blocked enzyme metabolism).
+effect: the sentence describes the effect or clinical outcome of the interaction (for example, increased risk of bleeding, enhanced sedation, or toxicity), without a pharmacokinetic explanation.
+advise: the sentence gives a recommendation or warning about using the two drugs together (for example, "should not be combined", "use with caution", "monitor closely", "adjust the dose").
+int: the sentence says the two drugs interact but gives no detail about how or what happens.
+none: the sentence does not state an interaction between the two marked drugs, even if both are mentioned.
+
+Sentence: Lithium toxicity was usually reversible upon discontinuation of <e1>lithium</e1> and the <e2>ACE inhibitor</e2>.
+
+Answer with exactly one label: mechanism, effect, advise, int, or none.
+Answer:
+
+===== DDI-DrugBank.d373.s2.p9 | gold=int =====
+You are classifying drug-drug interactions. Below is a sentence from a drug label or a biomedical abstract. Two drugs in it are marked: the first with <e1></e1> and the second with <e2></e2>. Decide which one label best describes the relationship between these two marked drugs only, ignoring any other drugs in the sentence.
+
+Labels:
+mechanism: the sentence describes a pharmacokinetic interaction, i.e. one drug changes how the other is absorbed, distributed, metabolized, or excreted (for example, changed plasma levels or blocked enzyme metabolism).
+effect: the sentence describes the effect or clinical outcome of the interaction (for example, increased risk of bleeding, enhanced sedation, or toxicity), without a pharmacokinetic explanation.
+advise: the sentence gives a recommendation or warning about using the two drugs together (for example, "should not be combined", "use with caution", "monitor closely", "adjust the dose").
+int: the sentence says the two drugs interact but gives no detail about how or what happens.
+none: the sentence does not state an interaction between the two marked drugs, even if both are mentioned.
+
+Sentence: Digitalis: Immediate Release Capsules: Since there have been isolated reports of patients with elevated digoxin levels, and there is a possible interaction between <e1>digoxin</e1> and <e2>nifedipine</e2>, it is recommended that digoxin levels be monitored when initiating, adjusting, and discontinuing nifedipine to avoid possible over- or under-digitalization.
+
+Answer with exactly one label: mechanism, effect, advise, int, or none.
+Answer:
+
+===== DDI-DrugBank.d382.s31.p5 | gold=advise =====
+You are classifying drug-drug interactions. Below is a sentence from a drug label or a biomedical abstract. Two drugs in it are marked: the first with <e1></e1> and the second with <e2></e2>. Decide which one label best describes the relationship between these two marked drugs only, ignoring any other drugs in the sentence.
+
+Labels:
+mechanism: the sentence describes a pharmacokinetic interaction, i.e. one drug changes how the other is absorbed, distributed, metabolized, or excreted (for example, changed plasma levels or blocked enzyme metabolism).
+effect: the sentence describes the effect or clinical outcome of the interaction (for example, increased risk of bleeding, enhanced sedation, or toxicity), without a pharmacokinetic explanation.
+advise: the sentence gives a recommendation or warning about using the two drugs together (for example, "should not be combined", "use with caution", "monitor closely", "adjust the dose").
+int: the sentence says the two drugs interact but gives no detail about how or what happens.
+none: the sentence does not state an interaction between the two marked drugs, even if both are mentioned.
+
+Sentence: Consequently, concomitant administration of <e1>Aprepitant</e1> with strong CYP3A4 inhibitors (e.g., ketoconazole, itraconazole, nefazodone, troleandomycin, clarithromycin, <e2>ritonavir</e2>, nelfinavir) should be approached with caution.
+
+Answer with exactly one label: mechanism, effect, advise, int, or none.
+Answer:
+
+===== DDI-DrugBank.d397.s8.p21 | gold=none =====
+You are classifying drug-drug interactions. Below is a sentence from a drug label or a biomedical abstract. Two drugs in it are marked: the first with <e1></e1> and the second with <e2></e2>. Decide which one label best describes the relationship between these two marked drugs only, ignoring any other drugs in the sentence.
+
+Labels:
+mechanism: the sentence describes a pharmacokinetic interaction, i.e. one drug changes how the other is absorbed, distributed, metabolized, or excreted (for example, changed plasma levels or blocked enzyme metabolism).
+effect: the sentence describes the effect or clinical outcome of the interaction (for example, increased risk of bleeding, enhanced sedation, or toxicity), without a pharmacokinetic explanation.
+advise: the sentence gives a recommendation or warning about using the two drugs together (for example, "should not be combined", "use with caution", "monitor closely", "adjust the dose").
+int: the sentence says the two drugs interact but gives no detail about how or what happens.
+none: the sentence does not state an interaction between the two marked drugs, even if both are mentioned.
+
+Sentence: There have been reports of interactions of erythromycin with <e1>carbamazepine</e1>, cyclosporine, tacrolimus, hexobarbital, phenytoin, alfentanil, cisapride, disopyramide, lovastatin, <e2>bromocriptine</e2>, valproate, terfenadine, and astemizole.
+
+Answer with exactly one label: mechanism, effect, advise, int, or none.
+Answer:
+
+===== DDI-DrugBank.d411.s3.p0 | gold=mechanism =====
+You are classifying drug-drug interactions. Below is a sentence from a drug label or a biomedical abstract. Two drugs in it are marked: the first with <e1></e1> and the second with <e2></e2>. Decide which one label best describes the relationship between these two marked drugs only, ignoring any other drugs in the sentence.
+
+Labels:
+mechanism: the sentence describes a pharmacokinetic interaction, i.e. one drug changes how the other is absorbed, distributed, metabolized, or excreted (for example, changed plasma levels or blocked enzyme metabolism).
+effect: the sentence describes the effect or clinical outcome of the interaction (for example, increased risk of bleeding, enhanced sedation, or toxicity), without a pharmacokinetic explanation.
+advise: the sentence gives a recommendation or warning about using the two drugs together (for example, "should not be combined", "use with caution", "monitor closely", "adjust the dose").
+int: the sentence says the two drugs interact but gives no detail about how or what happens.
+none: the sentence does not state an interaction between the two marked drugs, even if both are mentioned.
+
+Sentence: Binding to Serum Proteins: The following agents may either inhibit <e1>levothyroxine sodium</e1> binding to serum proteins or alter the concentrations of serum binding proteins: <e2>androgens</e2> and related anabolic hormones, asparaginase, clofibrate, estrogens and estrogen-containing compounds, 5-fluorouracil, furosemide, glucocorticoids, meclofenamic acid, mefenamic acid, methadone, perphenazine, phenylbutazone, phenytoin, salicylates, tamoxifen.
+
+Answer with exactly one label: mechanism, effect, advise, int, or none.
+Answer:
+
+===== DDI-DrugBank.d446.s0.p3 | gold=int =====
+You are classifying drug-drug interactions. Below is a sentence from a drug label or a biomedical abstract. Two drugs in it are marked: the first with <e1></e1> and the second with <e2></e2>. Decide which one label best describes the relationship between these two marked drugs only, ignoring any other drugs in the sentence.
+
+Labels:
+mechanism: the sentence describes a pharmacokinetic interaction, i.e. one drug changes how the other is absorbed, distributed, metabolized, or excreted (for example, changed plasma levels or blocked enzyme metabolism).
+effect: the sentence describes the effect or clinical outcome of the interaction (for example, increased risk of bleeding, enhanced sedation, or toxicity), without a pharmacokinetic explanation.
+advise: the sentence gives a recommendation or warning about using the two drugs together (for example, "should not be combined", "use with caution", "monitor closely", "adjust the dose").
+int: the sentence says the two drugs interact but gives no detail about how or what happens.
+none: the sentence does not state an interaction between the two marked drugs, even if both are mentioned.
+
+Sentence: <e1>Chlorotrianisene</e1> may interact with antidepressants, aspirin, barbiturates, <e2>bromocriptine</e2>, calcium supplements, corticosteroids, corticotropin, cyclosporine, dantrolene, nicotine, somatropin, tamoxifen, and warfarin.
+
+Answer with exactly one label: mechanism, effect, advise, int, or none.
+Answer:
+
+===== DDI-DrugBank.d446.s0.p4 | gold=int =====
+You are classifying drug-drug interactions. Below is a sentence from a drug label or a biomedical abstract. Two drugs in it are marked: the first with <e1></e1> and the second with <e2></e2>. Decide which one label best describes the relationship between these two marked drugs only, ignoring any other drugs in the sentence.
+
+Labels:
+mechanism: the sentence describes a pharmacokinetic interaction, i.e. one drug changes how the other is absorbed, distributed, metabolized, or excreted (for example, changed plasma levels or blocked enzyme metabolism).
+effect: the sentence describes the effect or clinical outcome of the interaction (for example, increased risk of bleeding, enhanced sedation, or toxicity), without a pharmacokinetic explanation.
+advise: the sentence gives a recommendation or warning about using the two drugs together (for example, "should not be combined", "use with caution", "monitor closely", "adjust the dose").
+int: the sentence says the two drugs interact but gives no detail about how or what happens.
+none: the sentence does not state an interaction between the two marked drugs, even if both are mentioned.
+
+Sentence: <e1>Chlorotrianisene</e1> may interact with antidepressants, aspirin, barbiturates, bromocriptine, <e2>calcium</e2> supplements, corticosteroids, corticotropin, cyclosporine, dantrolene, nicotine, somatropin, tamoxifen, and warfarin.
+
+Answer with exactly one label: mechanism, effect, advise, int, or none.
+Answer:
+
+===== DDI-DrugBank.d458.s23.p0 | gold=advise =====
+You are classifying drug-drug interactions. Below is a sentence from a drug label or a biomedical abstract. Two drugs in it are marked: the first with <e1></e1> and the second with <e2></e2>. Decide which one label best describes the relationship between these two marked drugs only, ignoring any other drugs in the sentence.
+
+Labels:
+mechanism: the sentence describes a pharmacokinetic interaction, i.e. one drug changes how the other is absorbed, distributed, metabolized, or excreted (for example, changed plasma levels or blocked enzyme metabolism).
+effect: the sentence describes the effect or clinical outcome of the interaction (for example, increased risk of bleeding, enhanced sedation, or toxicity), without a pharmacokinetic explanation.
+advise: the sentence gives a recommendation or warning about using the two drugs together (for example, "should not be combined", "use with caution", "monitor closely", "adjust the dose").
+int: the sentence says the two drugs interact but gives no detail about how or what happens.
+none: the sentence does not state an interaction between the two marked drugs, even if both are mentioned.
+
+Sentence: It is suggested to monitor both <e1>ketoconazole</e1> and <e2>phenytoin</e2>.
+
+Answer with exactly one label: mechanism, effect, advise, int, or none.
+Answer:
+
+===== DDI-DrugBank.d48.s1.p10 | gold=mechanism =====
+You are classifying drug-drug interactions. Below is a sentence from a drug label or a biomedical abstract. Two drugs in it are marked: the first with <e1></e1> and the second with <e2></e2>. Decide which one label best describes the relationship between these two marked drugs only, ignoring any other drugs in the sentence.
+
+Labels:
+mechanism: the sentence describes a pharmacokinetic interaction, i.e. one drug changes how the other is absorbed, distributed, metabolized, or excreted (for example, changed plasma levels or blocked enzyme metabolism).
+effect: the sentence describes the effect or clinical outcome of the interaction (for example, increased risk of bleeding, enhanced sedation, or toxicity), without a pharmacokinetic explanation.
+advise: the sentence gives a recommendation or warning about using the two drugs together (for example, "should not be combined", "use with caution", "monitor closely", "adjust the dose").
+int: the sentence says the two drugs interact but gives no detail about how or what happens.
+none: the sentence does not state an interaction between the two marked drugs, even if both are mentioned.
+
+Sentence: Concomitant use of <e1>SPRYCEL</e1> and drugs that inhibit CYP3A4 (eg, ketoconazole, itraconazole, erythromycin, clarithromycin, ritonavir, atazanavir, indinavir, nefazodone, nelfinavir, saquinavir, <e2>telithromycin</e2>) may increase exposure to dasatinib and should be avoided.
+
+Answer with exactly one label: mechanism, effect, advise, int, or none.
+Answer:
+
+===== DDI-DrugBank.d484.s0.p399 | gold=none =====
+You are classifying drug-drug interactions. Below is a sentence from a drug label or a biomedical abstract. Two drugs in it are marked: the first with <e1></e1> and the second with <e2></e2>. Decide which one label best describes the relationship between these two marked drugs only, ignoring any other drugs in the sentence.
+
+Labels:
+mechanism: the sentence describes a pharmacokinetic interaction, i.e. one drug changes how the other is absorbed, distributed, metabolized, or excreted (for example, changed plasma levels or blocked enzyme metabolism).
+effect: the sentence describes the effect or clinical outcome of the interaction (for example, increased risk of bleeding, enhanced sedation, or toxicity), without a pharmacokinetic explanation.
+advise: the sentence gives a recommendation or warning about using the two drugs together (for example, "should not be combined", "use with caution", "monitor closely", "adjust the dose").
+int: the sentence says the two drugs interact but gives no detail about how or what happens.
+none: the sentence does not state an interaction between the two marked drugs, even if both are mentioned.
+
+Sentence: Etonogestrel may interact with the following medications: acetaminophen (Tylenol), antibiotics such as ampicillin and tetracycline, anticonvulsants (Dilantin, Phenobarbital, Tegretol, <e1>Trileptal</e1>, Topamax, Felbatol), antifungals (Gris-PEG, <e2>Nizoral</e2>, Sporanox), atorvastatin (Lipitor), clofibrate (Atromid-S), cyclosporine (Neoral, Sandimmune), HIV drugs classified as protease inhibitors (Agenerase, Crixivan, Fortovase, Invirase, Kaletra, Norvir, Viracept), morphine (Astramorph, Kadian, MS Contin), phenylbutazone, prednisolone (Prelone), rifadin (rifampin), St. Johns wort, temazepam, theophylline (Theo-Dur), and vitamin C.
+
+Answer with exactly one label: mechanism, effect, advise, int, or none.
+Answer:
+
+===== DDI-DrugBank.d484.s0.p43 | gold=int =====
+You are classifying drug-drug interactions. Below is a sentence from a drug label or a biomedical abstract. Two drugs in it are marked: the first with <e1></e1> and the second with <e2></e2>. Decide which one label best describes the relationship between these two marked drugs only, ignoring any other drugs in the sentence.
+
+Labels:
+mechanism: the sentence describes a pharmacokinetic interaction, i.e. one drug changes how the other is absorbed, distributed, metabolized, or excreted (for example, changed plasma levels or blocked enzyme metabolism).
+effect: the sentence describes the effect or clinical outcome of the interaction (for example, increased risk of bleeding, enhanced sedation, or toxicity), without a pharmacokinetic explanation.
+advise: the sentence gives a recommendation or warning about using the two drugs together (for example, "should not be combined", "use with caution", "monitor closely", "adjust the dose").
+int: the sentence says the two drugs interact but gives no detail about how or what happens.
+none: the sentence does not state an interaction between the two marked drugs, even if both are mentioned.
+
+Sentence: <e1>Etonogestrel</e1> may interact with the following medications: acetaminophen (Tylenol), antibiotics such as ampicillin and tetracycline, anticonvulsants (Dilantin, Phenobarbital, Tegretol, Trileptal, Topamax, Felbatol), antifungals (Gris-PEG, Nizoral, Sporanox), atorvastatin (Lipitor), clofibrate (Atromid-S), cyclosporine (Neoral, Sandimmune), HIV drugs classified as protease inhibitors (Agenerase, Crixivan, Fortovase, Invirase, Kaletra, Norvir, Viracept), morphine (Astramorph, Kadian, MS Contin), phenylbutazone, prednisolone (Prelone), rifadin (rifampin), St. Johns wort, temazepam, theophylline (Theo-Dur), and <e2>vitamin C</e2>.
+
+Answer with exactly one label: mechanism, effect, advise, int, or none.
+Answer:
+
+===== DDI-DrugBank.d484.s0.p5 | gold=int =====
+You are classifying drug-drug interactions. Below is a sentence from a drug label or a biomedical abstract. Two drugs in it are marked: the first with <e1></e1> and the second with <e2></e2>. Decide which one label best describes the relationship between these two marked drugs only, ignoring any other drugs in the sentence.
+
+Labels:
+mechanism: the sentence describes a pharmacokinetic interaction, i.e. one drug changes how the other is absorbed, distributed, metabolized, or excreted (for example, changed plasma levels or blocked enzyme metabolism).
+effect: the sentence describes the effect or clinical outcome of the interaction (for example, increased risk of bleeding, enhanced sedation, or toxicity), without a pharmacokinetic explanation.
+advise: the sentence gives a recommendation or warning about using the two drugs together (for example, "should not be combined", "use with caution", "monitor closely", "adjust the dose").
+int: the sentence says the two drugs interact but gives no detail about how or what happens.
+none: the sentence does not state an interaction between the two marked drugs, even if both are mentioned.
+
+Sentence: <e1>Etonogestrel</e1> may interact with the following medications: acetaminophen (Tylenol), antibiotics such as ampicillin and tetracycline, <e2>anticonvulsants</e2> (Dilantin, Phenobarbital, Tegretol, Trileptal, Topamax, Felbatol), antifungals (Gris-PEG, Nizoral, Sporanox), atorvastatin (Lipitor), clofibrate (Atromid-S), cyclosporine (Neoral, Sandimmune), HIV drugs classified as protease inhibitors (Agenerase, Crixivan, Fortovase, Invirase, Kaletra, Norvir, Viracept), morphine (Astramorph, Kadian, MS Contin), phenylbutazone, prednisolone (Prelone), rifadin (rifampin), St. Johns wort, temazepam, theophylline (Theo-Dur), and vitamin C.
+
+Answer with exactly one label: mechanism, effect, advise, int, or none.
+Answer:
+
+===== DDI-DrugBank.d509.s19.p4 | gold=mechanism =====
+You are classifying drug-drug interactions. Below is a sentence from a drug label or a biomedical abstract. Two drugs in it are marked: the first with <e1></e1> and the second with <e2></e2>. Decide which one label best describes the relationship between these two marked drugs only, ignoring any other drugs in the sentence.
+
+Labels:
+mechanism: the sentence describes a pharmacokinetic interaction, i.e. one drug changes how the other is absorbed, distributed, metabolized, or excreted (for example, changed plasma levels or blocked enzyme metabolism).
+effect: the sentence describes the effect or clinical outcome of the interaction (for example, increased risk of bleeding, enhanced sedation, or toxicity), without a pharmacokinetic explanation.
+advise: the sentence gives a recommendation or warning about using the two drugs together (for example, "should not be combined", "use with caution", "monitor closely", "adjust the dose").
+int: the sentence says the two drugs interact but gives no detail about how or what happens.
+none: the sentence does not state an interaction between the two marked drugs, even if both are mentioned.
+
+Sentence: Carbamazepine: Coadministration of <e1>carbamazepine</e1> (200 mg BID), a potent CYP3A4 inducer, with <e2>aripiprazole</e2> (30 mg QD) resulted in an approximate 70% decrease in Cmax and AUC values of both aripiprazole and its active metabolite, dehydro-aripiprazole.
+
+Answer with exactly one label: mechanism, effect, advise, int, or none.
+Answer:
+
+===== DDI-DrugBank.d516.s3.p34 | gold=mechanism =====
+You are classifying drug-drug interactions. Below is a sentence from a drug label or a biomedical abstract. Two drugs in it are marked: the first with <e1></e1> and the second with <e2></e2>. Decide which one label best describes the relationship between these two marked drugs only, ignoring any other drugs in the sentence.
+
+Labels:
+mechanism: the sentence describes a pharmacokinetic interaction, i.e. one drug changes how the other is absorbed, distributed, metabolized, or excreted (for example, changed plasma levels or blocked enzyme metabolism).
+effect: the sentence describes the effect or clinical outcome of the interaction (for example, increased risk of bleeding, enhanced sedation, or toxicity), without a pharmacokinetic explanation.
+advise: the sentence gives a recommendation or warning about using the two drugs together (for example, "should not be combined", "use with caution", "monitor closely", "adjust the dose").
+int: the sentence says the two drugs interact but gives no detail about how or what happens.
+none: the sentence does not state an interaction between the two marked drugs, even if both are mentioned.
+
+Sentence: Antacids and sucralfate: Sucralfate and antacids containing magnesium or aluminum, as well as formulations containing divalent and trivalent cations such as <e1>Videx</e1>  (didanosine), chewable/buffered tablets or the pediatric powder for oral solution can form chelation complexes with <e2>lomefloxacin</e2> and interfere with its bioavailability.
+
+Answer with exactly one label: mechanism, effect, advise, int, or none.
+Answer:
+
+===== DDI-DrugBank.d521.s1.p10 | gold=advise =====
+You are classifying drug-drug interactions. Below is a sentence from a drug label or a biomedical abstract. Two drugs in it are marked: the first with <e1></e1> and the second with <e2></e2>. Decide which one label best describes the relationship between these two marked drugs only, ignoring any other drugs in the sentence.
+
+Labels:
+mechanism: the sentence describes a pharmacokinetic interaction, i.e. one drug changes how the other is absorbed, distributed, metabolized, or excreted (for example, changed plasma levels or blocked enzyme metabolism).
+effect: the sentence describes the effect or clinical outcome of the interaction (for example, increased risk of bleeding, enhanced sedation, or toxicity), without a pharmacokinetic explanation.
+advise: the sentence gives a recommendation or warning about using the two drugs together (for example, "should not be combined", "use with caution", "monitor closely", "adjust the dose").
+int: the sentence says the two drugs interact but gives no detail about how or what happens.
+none: the sentence does not state an interaction between the two marked drugs, even if both are mentioned.
+
+Sentence: Before taking <e1>glimepiride</e1>, tell your doctor if you are taking any of the following medicines: - aspirin or another salicylate such as magnesium/choline salicylate (Trilisate), salsalate (Disalcid, others), choline salicylate (Arthropan), magnesium salicylate (Magan), or <e2>bismuth subsalicylate</e2> (Pepto-Bismol);
+
+Answer with exactly one label: mechanism, effect, advise, int, or none.
+Answer:
+
+===== DDI-DrugBank.d533.s1.p61 | gold=none =====
+You are classifying drug-drug interactions. Below is a sentence from a drug label or a biomedical abstract. Two drugs in it are marked: the first with <e1></e1> and the second with <e2></e2>. Decide which one label best describes the relationship between these two marked drugs only, ignoring any other drugs in the sentence.
+
+Labels:
+mechanism: the sentence describes a pharmacokinetic interaction, i.e. one drug changes how the other is absorbed, distributed, metabolized, or excreted (for example, changed plasma levels or blocked enzyme metabolism).
+effect: the sentence describes the effect or clinical outcome of the interaction (for example, increased risk of bleeding, enhanced sedation, or toxicity), without a pharmacokinetic explanation.
+advise: the sentence gives a recommendation or warning about using the two drugs together (for example, "should not be combined", "use with caution", "monitor closely", "adjust the dose").
+int: the sentence says the two drugs interact but gives no detail about how or what happens.
+none: the sentence does not state an interaction between the two marked drugs, even if both are mentioned.
+
+Sentence: Co-administration of lovastatin, atenolol, warfarin, furosemide, digoxin, celecoxib, hydrochlorothiazide, ramipril, <e1>valsartan</e1>, metformin and <e2>amlodipine</e2> did not result in clinically significant increases in aliskiren exposure.
+
+Answer with exactly one label: mechanism, effect, advise, int, or none.
+Answer:
+
+===== DDI-DrugBank.d538.s1.p1 | gold=int =====
+You are classifying drug-drug interactions. Below is a sentence from a drug label or a biomedical abstract. Two drugs in it are marked: the first with <e1></e1> and the second with <e2></e2>. Decide which one label best describes the relationship between these two marked drugs only, ignoring any other drugs in the sentence.
+
+Labels:
+mechanism: the sentence describes a pharmacokinetic interaction, i.e. one drug changes how the other is absorbed, distributed, metabolized, or excreted (for example, changed plasma levels or blocked enzyme metabolism).
+effect: the sentence describes the effect or clinical outcome of the interaction (for example, increased risk of bleeding, enhanced sedation, or toxicity), without a pharmacokinetic explanation.
+advise: the sentence gives a recommendation or warning about using the two drugs together (for example, "should not be combined", "use with caution", "monitor closely", "adjust the dose").
+int: the sentence says the two drugs interact but gives no detail about how or what happens.
+none: the sentence does not state an interaction between the two marked drugs, even if both are mentioned.
+
+Sentence: <e1>Diphenoxylate HCl</e1> and atropine sulfate may interact with <e2>MAO inhibitors</e2> In studies with male rats, diphenoxylate hydrochloride was found to inhibit the hepatic microsomal enzyme system at a dose of 2 mg/kg/day.
+
+Answer with exactly one label: mechanism, effect, advise, int, or none.
+Answer:
+
+===== DDI-DrugBank.d566.s0.p9 | gold=mechanism =====
+You are classifying drug-drug interactions. Below is a sentence from a drug label or a biomedical abstract. Two drugs in it are marked: the first with <e1></e1> and the second with <e2></e2>. Decide which one label best describes the relationship between these two marked drugs only, ignoring any other drugs in the sentence.
+
+Labels:
+mechanism: the sentence describes a pharmacokinetic interaction, i.e. one drug changes how the other is absorbed, distributed, metabolized, or excreted (for example, changed plasma levels or blocked enzyme metabolism).
+effect: the sentence describes the effect or clinical outcome of the interaction (for example, increased risk of bleeding, enhanced sedation, or toxicity), without a pharmacokinetic explanation.
+advise: the sentence gives a recommendation or warning about using the two drugs together (for example, "should not be combined", "use with caution", "monitor closely", "adjust the dose").
+int: the sentence says the two drugs interact but gives no detail about how or what happens.
+none: the sentence does not state an interaction between the two marked drugs, even if both are mentioned.
+
+Sentence: <e1>Cholestyramine</e1> resin may delay or reduce the absorption of concomitant oral medication such as phenylbutazone, warfarin, thiazide diuretics (acidic) or propranolol (basic), as well as tetracycline penicillin G, phenobarbital, thyroid and thyroxine preparations, <e2>estrogens</e2> and progestins, and digitalis.
+
+Answer with exactly one label: mechanism, effect, advise, int, or none.
+Answer:
+
+===== DDI-DrugBank.d567.s11.p2 | gold=effect =====
+You are classifying drug-drug interactions. Below is a sentence from a drug label or a biomedical abstract. Two drugs in it are marked: the first with <e1></e1> and the second with <e2></e2>. Decide which one label best describes the relationship between these two marked drugs only, ignoring any other drugs in the sentence.
+
+Labels:
+mechanism: the sentence describes a pharmacokinetic interaction, i.e. one drug changes how the other is absorbed, distributed, metabolized, or excreted (for example, changed plasma levels or blocked enzyme metabolism).
+effect: the sentence describes the effect or clinical outcome of the interaction (for example, increased risk of bleeding, enhanced sedation, or toxicity), without a pharmacokinetic explanation.
+advise: the sentence gives a recommendation or warning about using the two drugs together (for example, "should not be combined", "use with caution", "monitor closely", "adjust the dose").
+int: the sentence says the two drugs interact but gives no detail about how or what happens.
+none: the sentence does not state an interaction between the two marked drugs, even if both are mentioned.
+
+Sentence: Danazol: The risk of myopathy/rhabdomyolysis is increased by concomitant administration of <e1>danazol</e1> particularly with higher doses of <e2>lovastatin</e2> (see WARNINGS, Myopathy/Rhabdomyolysis).
+
+Answer with exactly one label: mechanism, effect, advise, int, or none.
+Answer:
+
+===== DDI-DrugBank.d73.s2.p0 | gold=effect =====
+You are classifying drug-drug interactions. Below is a sentence from a drug label or a biomedical abstract. Two drugs in it are marked: the first with <e1></e1> and the second with <e2></e2>. Decide which one label best describes the relationship between these two marked drugs only, ignoring any other drugs in the sentence.
+
+Labels:
+mechanism: the sentence describes a pharmacokinetic interaction, i.e. one drug changes how the other is absorbed, distributed, metabolized, or excreted (for example, changed plasma levels or blocked enzyme metabolism).
+effect: the sentence describes the effect or clinical outcome of the interaction (for example, increased risk of bleeding, enhanced sedation, or toxicity), without a pharmacokinetic explanation.
+advise: the sentence gives a recommendation or warning about using the two drugs together (for example, "should not be combined", "use with caution", "monitor closely", "adjust the dose").
+int: the sentence says the two drugs interact but gives no detail about how or what happens.
+none: the sentence does not state an interaction between the two marked drugs, even if both are mentioned.
+
+Sentence: <e1>Calcium channel blockers</e1> may also have an additive effect when given with <e2>TENORMIN</e2> .
+
+Answer with exactly one label: mechanism, effect, advise, int, or none.
+Answer:
+
+===== DDI-DrugBank.d94.s11.p647 | gold=none =====
+You are classifying drug-drug interactions. Below is a sentence from a drug label or a biomedical abstract. Two drugs in it are marked: the first with <e1></e1> and the second with <e2></e2>. Decide which one label best describes the relationship between these two marked drugs only, ignoring any other drugs in the sentence.
+
+Labels:
+mechanism: the sentence describes a pharmacokinetic interaction, i.e. one drug changes how the other is absorbed, distributed, metabolized, or excreted (for example, changed plasma levels or blocked enzyme metabolism).
+effect: the sentence describes the effect or clinical outcome of the interaction (for example, increased risk of bleeding, enhanced sedation, or toxicity), without a pharmacokinetic explanation.
+advise: the sentence gives a recommendation or warning about using the two drugs together (for example, "should not be combined", "use with caution", "monitor closely", "adjust the dose").
+int: the sentence says the two drugs interact but gives no detail about how or what happens.
+none: the sentence does not state an interaction between the two marked drugs, even if both are mentioned.
+
+Sentence: Agents that have been found, or are expected to have decreased plasma levels in the presence of EQUETROTM due to induction of CYP enzymes are the following: Acetaminophen, alprazolam, amitriptyline, bupropion, buspirone, citalopram, clobazam, clonazepam, clozapine, cyclosporin, delavirdine, desipramine, diazepam, dicumarol, doxycycline, ethosuximide, <e1>felbamate</e1>, felodipine, glucocorticoids, haloperidol, itraconazole, lamotrigine, levothyroxine, lorazepam, methadone, midazolam, mirtazapine, nortriptyline, olanzapine, oral contraceptives(3), oxcarbazepine, Phenytoin(4), praziquantel, protease inhibitors, quetiapine, <e2>risperidone</e2>, theophylline, topiramate, tiagabine, tramadol, triazolam, valproate, warfarin(5) , ziprasidone, and zonisamide.
+
+Answer with exactly one label: mechanism, effect, advise, int, or none.
+Answer:
+
+===== DDI-MedLine.d12.s7.p12 | gold=effect =====
+You are classifying drug-drug interactions. Below is a sentence from a drug label or a biomedical abstract. Two drugs in it are marked: the first with <e1></e1> and the second with <e2></e2>. Decide which one label best describes the relationship between these two marked drugs only, ignoring any other drugs in the sentence.
+
+Labels:
+mechanism: the sentence describes a pharmacokinetic interaction, i.e. one drug changes how the other is absorbed, distributed, metabolized, or excreted (for example, changed plasma levels or blocked enzyme metabolism).
+effect: the sentence describes the effect or clinical outcome of the interaction (for example, increased risk of bleeding, enhanced sedation, or toxicity), without a pharmacokinetic explanation.
+advise: the sentence gives a recommendation or warning about using the two drugs together (for example, "should not be combined", "use with caution", "monitor closely", "adjust the dose").
+int: the sentence says the two drugs interact but gives no detail about how or what happens.
+none: the sentence does not state an interaction between the two marked drugs, even if both are mentioned.
+
+Sentence: These results suggest that both dexamethasone and retinyl acetate, and possibly other glucocorticoids and <e1>retinoids</e1>, may regulate the proliferation of prostate epithelium by a dose-dependent modification of the activity of <e2>insulin</e2> and EGF.
+
+Answer with exactly one label: mechanism, effect, advise, int, or none.
+Answer:
+
