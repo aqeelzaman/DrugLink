@@ -79,9 +79,15 @@ DDI-DrugBank.d1.s0.p1,none
 - The file has exactly one row for every `pair_id` in `test.jsonl`, with no missing rows, no duplicates, and no extra IDs.
 - `pred` must be one of the five labels, exactly as written in section 1. If an LLM gives an answer that cannot be parsed, map it to `none` and count how often that happened in the run's `notes`.
 
+**Dev predictions** (optional, for comparing settings before the final test run) go in `preds/dev/` with the **same file name** as the test file, for example `preds/dev/llama3-8b_zeroshot_seed0.csv`. They follow the same rules, but cover every `pair_id` in `dev.jsonl` instead. The folder is set by `paths.dev_preds_dir` in `configs/default.yaml`.
+
+**Check before committing:** `python scripts/validate_preds.py preds/<file>.csv` (add `--split dev` for a dev file). It lists every problem and exits with an error if the file breaks these rules. It also checks the matching run file, if there is one.
+
 ## 4. Run metadata
 
 **File name:** `runs/{same stem as the prediction file}.json`. For example, `preds/pubmedbert_finetune_seed1.csv` goes with `runs/pubmedbert_finetune_seed1.json`.
+
+Run files are needed for **test** runs, because they feed the cost table. Dev and test predictions share a file name, so `runs/` holds the test run only.
 
 **Example:**
 
@@ -100,7 +106,7 @@ DDI-DrugBank.d1.s0.p1,none
 | `n_examples` | integer, more than 0 | Number of pairs predicted, for example 5716 for test. |
 | `train_time_sec` | number, 0 or more | Wall-clock training time. Use `0.0` when there is no training (LLM prompting). |
 | `infer_time_sec` | number, 0 or more | Wall-clock time to predict the whole split. |
-| `hardware` | string | For example `"1x T4 16GB"` or `"1x A100 40GB"`. |
+| `hardware` | string | For example `"1x T4 16GB"` or `"1x A100 40GB"`. Use the same spelling in every run, because the cost table looks up the GPU price by this name in `configs/default.yaml`. |
 | `gpu_count` | integer, 0 or more | Number of GPUs used. |
 | `notes` | string | Anything else, such as the model checkpoint or the number of unparsable LLM outputs. |
 
@@ -150,5 +156,11 @@ Path(paths["runs_dir"], "pubmedbert_finetune_seed1.json").write_text(run.model_d
 ```
 
 `RunMeta` raises an error if a field is missing, has the wrong type, or is a negative time, so mistakes show up before you commit.
+
+**Check both files:**
+
+```bash
+python scripts/validate_preds.py preds/pubmedbert_finetune_seed1.csv
+```
 
 **Do not** use `test.jsonl` for tuning, prompt design, or picking few-shot examples. Use `train.jsonl` and `dev.jsonl` for those.

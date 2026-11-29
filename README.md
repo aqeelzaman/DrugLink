@@ -36,6 +36,29 @@ text = mark_entities(r.sentence, r.e1_span, r.e2_span, "tags")   # "<e1>A</e1> .
 
 Use style `"blind"` to replace the drugs with `@DRUG1$` and `@DRUG2$` instead. Spans are `[start, end)` character offsets, so both methods mark exactly the same text. Use `train` and `dev` for training, tuning, and choosing prompts or few-shot examples. **Never use `test` for any of these.**
 
+## Evaluation
+
+Each method commits test predictions to `preds/{method}_{setting}_seed{N}.csv` and run metadata to `runs/` with the same name. Optional dev predictions go in `preds/dev/`. See the contract for the exact rules.
+
+```bash
+python scripts/validate_preds.py preds/<file>.csv     # check a file before committing (--split dev for dev)
+python scripts/evaluate.py preds/<file>.csv           # scores, per-class table, confusion matrix
+python scripts/make_baselines.py                      # rebuild the sanity baselines
+python scripts/compare.py                             # write all results tables (--split dev for dev)
+```
+
+`compare.py` scores every prediction file and writes markdown and CSV tables to `results/`:
+
+| Table | Contents |
+|---|---|
+| `main_table` | Micro P/R/F1 and macro F1 over the four interaction labels (mean ± std over seeds), GPU hours, cost |
+| `per_class` | F1 for each interaction label, with gold support in the header |
+| `significance` | McNemar's test for every pair of runs (per seed), with Holm-corrected p-values |
+| `significance_summary` | How many seed comparisons are significant for each pair of methods |
+| `cost` | Train and inference time, GPU hours, cost, and seconds per 1,000 pairs |
+
+A std shown as `-` means the method has a single seed. Dev tables get a `_dev` suffix. GPU prices per hardware name are set under `cost.gpu_hourly_usd` in `configs/default.yaml`.
+
 ## Team
 
 | Member | Owns | Folder |
