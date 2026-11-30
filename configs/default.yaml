@@ -4,6 +4,8 @@ paths:
   processed_dir: data/processed
   sample_dir: data/sample
   preds_dir: preds
+  # Dev predictions share the test file names, so they live in their own folder.
+  dev_preds_dir: preds/dev
   runs_dir: runs
   results_dir: results
   figures_dir: reports/figures

@@ -1,0 +1,4 @@
+method,setting,micro_precision_mean,micro_precision_std,micro_recall_mean,micro_recall_std,micro_f1_mean,micro_f1_std,macro_f1_mean,macro_f1_std,n_seeds,gpu_hours,cost_usd
+baseline,allnone,0.0,,0.0,,0.0,,0.0,,1,,
+baseline,majoritypos,0.06154406409322651,,0.42144638403990026,,0.10740387670797585,,0.028987993138936536,,1,,
+baseline,random,0.05012531328320802,,0.04987531172069826,,0.05,,0.046835536681955565,,1,,
