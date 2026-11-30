@@ -1,5 +1,8 @@
 import argparse, time
 import numpy as np, torch
+import pandas as pd
+from druglink.config import load_config
+from druglink.schemas import RunMeta
 from torch.utils.data import DataLoader, Dataset
 from transformers import (AutoTokenizer, AutoModelForSequenceClassification,
                           DataCollatorWithPadding, get_linear_schedule_with_warmup, set_seed)
@@ -20,7 +23,12 @@ p.add_argument("--class_weights", action="store_true")
 p.add_argument("--limit", type=int, default=None)      # subsample train - test
 p.add_argument("--dev_limit", type=int, default=None)  # subsample dev - test
 p.add_argument("--patience", type=int, default=2)
+p.add_argument("--predict_test", action="store_true")
+p.add_argument("--hardware", default=None)  # exact same string in every run
 args = p.parse_args()
+
+if args.predict_test and not args.hardware:
+    p.error("--predict_test needs --hardware")
 
 set_seed(args.seed)
 device = "cuda" if torch.cuda.is_available() else "mps" if torch.backends.mps.is_available() else "cpu"
@@ -64,6 +72,7 @@ sched = get_linear_schedule_with_warmup(opt, int(0.1 * steps), steps)
 use_amp = device == "cuda"
 ckpt = Path("bert/checkpoints") / f"best_seed{args.seed}{'_cw' if args.class_weights else ''}.pt"
 ckpt.parent.mkdir(parents=True, exist_ok=True)
+scaler = torch.amp.GradScaler("cuda", enabled=use_amp)
 
 def evaluate(dl=dev_dl):
     model.eval(); preds, golds = [], []
@@ -83,9 +92,11 @@ for epoch in range(args.epochs):
         with torch.autocast("cuda", dtype=torch.float16, enabled=use_amp):
             logits = model(input_ids=b["input_ids"], attention_mask=b["attention_mask"]).logits
         loss = loss_fn(logits.float(), b["labels"])
-        loss.backward()
+        scaler.scale(loss).backward()
+        scaler.unscale_(opt)
         torch.nn.utils.clip_grad_norm_(model.parameters(), 1.0)
-        opt.step(); sched.step(); opt.zero_grad()
+        scaler.step(opt); scaler.update()
+        sched.step(); opt.zero_grad()
         total_loss += loss.item(); n_batches += 1
     golds, preds = evaluate()
     f1 = f1_score(golds, preds, labels=pos_ids, average="micro")
@@ -103,3 +114,28 @@ model.load_state_dict(torch.load(ckpt, map_location=device))
 golds, preds = evaluate()
 names = [id2label[i] for i in range(len(label2id))]
 print(classification_report(golds, preds, labels=list(range(len(label2id))), target_names=names, zero_division=0))
+
+if args.predict_test:
+    paths = load_config()["paths"]
+    stem = f"pubmedbert_finetune_seed{args.seed}"
+    for d in (paths["preds_dir"], paths["dev_preds_dir"], paths["runs_dir"]):
+        Path(d).mkdir(parents=True, exist_ok=True)
+
+    # dev predictions from the best checkpoint
+    if args.dev_limit is None:
+        pd.DataFrame({"pair_id": dev_df["pair_id"], "pred": [id2label[i] for i in preds]}) \
+            .to_csv(Path(paths["dev_preds_dir"]) / f"{stem}.csv", index=False)
+
+    test_df = load_split("test")
+    test_dl = DataLoader(PairDS(test_df), batch_size=64, collate_fn=collate)
+    t1 = time.time()
+    _, test_preds = evaluate(test_dl)
+    infer_time = time.time() - t1
+    pd.DataFrame({"pair_id": test_df["pair_id"], "pred": [id2label[i] for i in test_preds]}) \
+        .to_csv(Path(paths["preds_dir"]) / f"{stem}.csv", index=False)
+    run = RunMeta(method="pubmedbert", setting="finetune", seed=args.seed, split="test",
+                  n_examples=len(test_df), train_time_sec=train_time, infer_time_sec=infer_time,
+                  hardware=args.hardware, gpu_count=1 if device == "cuda" else 0,
+                  notes=f"{MODEL}; marking=tags; lr={args.lr}; bs={args.bs}; max_epochs={args.epochs}; "
+                        f"class_weights={args.class_weights}; best_dev_f1={best:.4f}")
+    Path(paths["runs_dir"], f"{stem}.json").write_text(run.model_dump_json())
