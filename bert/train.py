@@ -2,10 +2,11 @@ import argparse, time
 import numpy as np, torch
 from torch.utils.data import DataLoader, Dataset
 from transformers import (AutoTokenizer, AutoModelForSequenceClassification,
-                          DataCollatorWithPadding, get_linear_schedule_with_warmup)
+                          DataCollatorWithPadding, get_linear_schedule_with_warmup, set_seed)
 from sklearn.metrics import f1_score, classification_report
 from druglink.data.loaders import load_split, load_label_maps
 from druglink.data.marking import mark_entities
+from pathlib import Path
 
 MODEL = "microsoft/BiomedNLP-BiomedBERT-base-uncased-abstract-fulltext"
 POSITIVE = ["mechanism", "effect", "advise", "int"]
@@ -21,7 +22,7 @@ p.add_argument("--dev_limit", type=int, default=None)  # subsample dev - test
 p.add_argument("--patience", type=int, default=2)
 args = p.parse_args()
 
-torch.manual_seed(args.seed); np.random.seed(args.seed)
+set_seed(args.seed)
 device = "cuda" if torch.cuda.is_available() else "mps" if torch.backends.mps.is_available() else "cpu"
 label2id, id2label = load_label_maps()
 pos_ids = [label2id[l] for l in POSITIVE]
@@ -61,11 +62,13 @@ opt = torch.optim.AdamW(model.parameters(), lr=args.lr, weight_decay=0.01)
 steps = len(train_dl) * args.epochs
 sched = get_linear_schedule_with_warmup(opt, int(0.1 * steps), steps)
 use_amp = device == "cuda"
+ckpt = Path("bert/checkpoints") / f"best_seed{args.seed}{'_cw' if args.class_weights else ''}.pt"
+ckpt.parent.mkdir(parents=True, exist_ok=True)
 
-def evaluate():
+def evaluate(dl=dev_dl):
     model.eval(); preds, golds = [], []
     with torch.no_grad():
-        for b in dev_dl:
+        for b in dl:
             b = {k: v.to(device) for k, v in b.items()}
             with torch.autocast("cuda", dtype=torch.float16, enabled=use_amp):
                 logits = model(input_ids=b["input_ids"], attention_mask=b["attention_mask"]).logits
@@ -74,7 +77,7 @@ def evaluate():
 
 best, bad, t0 = -1.0, 0, time.time()
 for epoch in range(args.epochs):
-    model.train()
+    model.train(); total_loss, n_batches = 0.0, 0
     for b in train_dl:
         b = {k: v.to(device) for k, v in b.items()}
         with torch.autocast("cuda", dtype=torch.float16, enabled=use_amp):
@@ -83,18 +86,20 @@ for epoch in range(args.epochs):
         loss.backward()
         torch.nn.utils.clip_grad_norm_(model.parameters(), 1.0)
         opt.step(); sched.step(); opt.zero_grad()
+        total_loss += loss.item(); n_batches += 1
     golds, preds = evaluate()
     f1 = f1_score(golds, preds, labels=pos_ids, average="micro")
-    print(f"epoch {epoch+1}: loss {loss.item():.3f} | dev micro-F1 (4 positive labels) {f1:.4f}")
+    print(f"epoch {epoch+1}: loss {total_loss / n_batches:.3f} | dev micro-F1 (4 positive labels) {f1:.4f}")
     if f1 > best:
         best, bad = f1, 0
-        torch.save(model.state_dict(), "bert/checkpoints/best.pt")
+        torch.save(model.state_dict(), ckpt)
     else:
         bad += 1
         if bad >= args.patience: break
 
-print(f"train time: {time.time() - t0:.0f}s | best dev micro-F1: {best:.4f}")
-model.load_state_dict(torch.load("bert/checkpoints/best.pt"))
+train_time = time.time() - t0
+print(f"train time: {train_time:.0f}s | best dev micro-F1: {best:.4f}")
+model.load_state_dict(torch.load(ckpt, map_location=device))
 golds, preds = evaluate()
 names = [id2label[i] for i in range(len(label2id))]
 print(classification_report(golds, preds, labels=list(range(len(label2id))), target_names=names, zero_division=0))
