@@ -25,7 +25,7 @@ SAVE_EVERY = 100
 def call_model(prompt):
     start = time.perf_counter()
     r = ollama.generate(model=MODEL, prompt=prompt,
-                        options={"temperature": 0, "num_predict": 5})
+                        options={"temperature": 0, "num_predict": 20})
     latency = time.perf_counter() - start
     return r["response"], latency, r.get("prompt_eval_count", 0), r.get("eval_count", 0)
 
