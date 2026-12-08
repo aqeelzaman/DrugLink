@@ -1,0 +1,1 @@
+{"method":"pubmedbert","setting":"finetune","seed":1,"split":"test","n_examples":5716,"train_time_sec":963.7052516937256,"infer_time_sec":6.857035398483276,"hardware":"1x T4 16GB","gpu_count":1,"notes":"microsoft/BiomedNLP-BiomedBERT-base-uncased-abstract-fulltext; marking=tags; lr=2e-05; bs=16; max_epochs=3; class_weights=False; best_dev_f1=0.8540"}
