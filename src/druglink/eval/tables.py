@@ -33,11 +33,15 @@ def format_mean_std(mean: float, std: float) -> str:
     return f"{format_number(mean)} ± {format_number(std)}"
 
 
-def display_table(table: pd.DataFrame, rename: dict[str, str] | None = None) -> pd.DataFrame:
+def display_table(
+    table: pd.DataFrame, rename: dict[str, str] | None = None, formats: dict[str, str] | None = None
+) -> pd.DataFrame:
     """Turn a numeric table into strings: merge X_mean and X_std into "X", format floats.
 
     P-value columns use 3 significant digits so very small values stay readable.
+    ``formats`` maps a column name to its own float format, overriding the default.
     """
+    formats = formats or {}
     shown = pd.DataFrame(index=table.index)
     for column in table.columns:
         if column.endswith("_std") and f"{column[:-4]}_mean" in table.columns:
@@ -46,14 +50,16 @@ def display_table(table: pd.DataFrame, rename: dict[str, str] | None = None) -> 
             base = column[:-5]
             shown[base] = [format_mean_std(m, s) for m, s in zip(table[column], table[f"{base}_std"])]
         elif pd.api.types.is_float_dtype(table[column]):
-            fmt = ".3g" if column in P_VALUE_COLUMNS else ".4f"
+            fmt = formats.get(column, ".3g" if column in P_VALUE_COLUMNS else ".4f")
             shown[column] = table[column].map(lambda v, f=fmt: format_number(v, f))
         else:
             shown[column] = table[column].map(lambda v: MISSING if pd.isna(v) else v)
     return shown.rename(columns=rename or {})
 
 
-def to_markdown(table: pd.DataFrame, rename: dict[str, str] | None = None) -> str:
+def to_markdown(
+    table: pd.DataFrame, rename: dict[str, str] | None = None, formats: dict[str, str] | None = None
+) -> str:
     """Render a numeric table as markdown, with numbers right-aligned and text left-aligned."""
     align = tuple(
         "right" if pd.api.types.is_numeric_dtype(table[c]) and not c.endswith("_std") else "left"
@@ -61,7 +67,7 @@ def to_markdown(table: pd.DataFrame, rename: dict[str, str] | None = None) -> st
         if not (c.endswith("_std") and f"{c[:-4]}_mean" in table.columns)
     )
     # Number parsing is off so tabulate keeps the strings exactly as formatted.
-    return display_table(table, rename).to_markdown(
+    return display_table(table, rename, formats).to_markdown(
         index=False, disable_numparse=True, colalign=align
     )
 
