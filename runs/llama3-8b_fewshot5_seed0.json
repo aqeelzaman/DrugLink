@@ -1,0 +1,1 @@
+{"method":"llama3-8b","setting":"fewshot5","seed":0,"split":"test","n_examples":5716,"train_time_sec":0.0,"infer_time_sec":4380.0,"hardware":"1x T4 16GB","gpu_count":1,"notes":"llama3.1:8b via Ollama (Q4), temperature 0, num_predict 20; prompt v2-fewshot5, 5 train examples (one per label, seed 0); unparsable=64 (mapped to none)"}
