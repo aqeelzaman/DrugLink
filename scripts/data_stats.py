@@ -27,6 +27,7 @@ def main() -> None:
 
     report = format_stats(records)
     report_path = Path(paths["results_dir"]) / "data_stats.md"
+    report_path.parent.mkdir(parents=True, exist_ok=True)
     report_path.write_text(report, encoding="utf-8")
     figure_path = Path(paths["figures_dir"]) / "label_distribution.png"
     plot_label_distribution(records, figure_path)

@@ -23,3 +23,7 @@ labels:
 cost:
   gpu_hourly_usd:
     default: 0.0
+
+analysis:
+  # Target number of rows in the hand-annotation sheet; every gold int error is always included.
+  annotation_size: 150
