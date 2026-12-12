@@ -1,0 +1,1 @@
+{"method":"llama3-8b","setting":"zeroshot","seed":0,"split":"test","n_examples":5716,"train_time_sec":0.0,"infer_time_sec":2212.0,"hardware":"1x T4 16GB","gpu_count":1,"notes":"llama3.1:8b via Ollama (Q4), temperature 0, num_predict 20; prompt v2; unparsable=14 (mapped to none)"}
