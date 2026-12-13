@@ -5,7 +5,7 @@ from pathlib import Path
 
 import pandas as pd
 
-from druglink.eval.metrics import align, compute_metrics
+from druglink.eval.metrics import SUMMARY_KEYS, align, compute_metrics
 from druglink.eval.predictions import read_predictions
 from druglink.eval.validate import check_predictions
 from druglink.labels import POSITIVE_LABELS
@@ -15,12 +15,12 @@ logger = get_logger(__name__)
 
 # Underscores separate the parts, so method and setting may not contain them.
 STEM_PATTERN = re.compile(r"(?P<method>[a-z0-9-]+)_(?P<setting>[a-z0-9-]+)_seed(?P<seed>\d+)")
-SUMMARY_METRICS: tuple[str, ...] = (
-    "micro_precision", "micro_recall", "micro_f1", "macro_f1", "accuracy",
-)
+SUMMARY_METRICS: tuple[str, ...] = SUMMARY_KEYS
 PER_CLASS_F1: tuple[str, ...] = tuple(f"f1_{label}" for label in POSITIVE_LABELS)
-SEED_METRICS: tuple[str, ...] = ("micro_precision", "micro_recall", "micro_f1", "macro_f1",
-                                 *PER_CLASS_F1)
+SEED_METRICS: tuple[str, ...] = (
+    "micro_precision", "micro_recall", "micro_f1", "macro_f1", "mcc", "detection_precision",
+    "detection_recall", "detection_f1", "type_accuracy", *PER_CLASS_F1,
+)
 
 
 def parse_pred_name(path: str | Path) -> dict[str, str | int] | None:

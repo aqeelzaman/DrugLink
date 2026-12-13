@@ -57,9 +57,13 @@ def test_series_styles_are_stable_and_gray_for_baselines() -> None:
 def test_confusion_figure_uses_label_order_and_writes_png(tmp_path) -> None:
     gold = pd.Series(list(LABELS) * 2)
     fig = plot_confusion(gold, gold, "test title")
-    ax = fig.axes[0]
-    assert [t.get_text() for t in ax.get_xticklabels()] == list(LABELS)
-    assert ax.get_ylabel() == "Gold label"
+    count_ax, norm_ax = (ax for ax in fig.axes if ax.get_xlabel() == "Predicted label")
+    for ax in (count_ax, norm_ax):
+        assert [t.get_text() for t in ax.get_xticklabels()] == list(LABELS)
+        assert ax.get_ylabel() == "Gold label"
+    # Raw counts on the left, shares of each gold row on the right.
+    assert count_ax.texts[0].get_text() == "2"
+    assert norm_ax.texts[0].get_text() == "1.00"
     path = save_figure(fig, tmp_path / "figures" / "confusion.png")
     assert path.read_bytes()[:4] == b"\x89PNG"
 

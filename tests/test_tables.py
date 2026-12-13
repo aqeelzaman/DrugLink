@@ -34,7 +34,7 @@ def test_display_table_merges_mean_std_and_formats() -> None:
 def test_main_table_keeps_methods_without_cost() -> None:
     seeds = pd.DataFrame({"method": ["a", "b"], "setting": ["x", "y"], "n_seeds": [3, 1],
                           **{f"{m}_{s}": [0.1, 0.2]
-                             for m in ("micro_precision", "micro_recall", "micro_f1", "macro_f1")
+                             for m in ("micro_precision", "micro_recall", "micro_f1", "macro_f1", "mcc")
                              for s in ("mean", "std")}})
     cost = pd.DataFrame({"method": ["a"], "setting": ["x"], "gpu_hours": [1.0], "cost_usd": [2.0]})
     table = main_table(seeds, cost)

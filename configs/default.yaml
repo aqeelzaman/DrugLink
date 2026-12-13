@@ -24,6 +24,13 @@ cost:
   gpu_hourly_usd:
     default: 0.0
 
+bootstrap:
+  # Shared resamples for micro-F1 confidence intervals and the paired test on F1 differences.
+  # With Holm correction over many comparisons, the smallest possible p-value (1 / (n + 1))
+  # must stay well below 0.05, so n is kept large.
+  n_resamples: 10000
+  ci_level: 0.95
+
 analysis:
   # Target number of rows in the hand-annotation sheet; every gold int error is always included.
   annotation_size: 150

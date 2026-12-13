@@ -10,6 +10,7 @@ from typing import Any
 import matplotlib
 import numpy as np
 import pandas as pd
+from matplotlib.colors import LogNorm
 from matplotlib.figure import Figure
 from matplotlib.ticker import FixedLocator, FuncFormatter, NullFormatter
 from sklearn.metrics import ConfusionMatrixDisplay
@@ -98,20 +99,42 @@ def choose_seed(seeds: list[int], dev_f1: dict[int, float]) -> tuple[int, str]:
 
 
 def plot_confusion(gold: pd.Series, pred: pd.Series, title: str) -> Figure:
-    """Draw the row-normalized confusion matrix in LABELS order."""
-    fig = Figure(figsize=(6, 5), layout="constrained")
-    ax = fig.add_subplot()
-    display = ConfusionMatrixDisplay.from_predictions(
-        gold, pred, labels=list(LABELS), normalize="true", values_format=".2f",
-        cmap="Blues", ax=ax, colorbar=True,
+    """Draw raw counts (left) and the row-normalized matrix (right), both in LABELS order.
+
+    Counts use a log color scale because ``none`` dwarfs every other cell; the normalized
+    panel uses a fixed 0-1 scale so the matrices of different methods are comparable.
+    """
+    fig = Figure(figsize=(12, 5), layout="constrained")
+    count_ax, norm_ax = fig.subplots(1, 2)
+    counts = ConfusionMatrixDisplay.from_predictions(
+        gold, pred, labels=list(LABELS), values_format="d", cmap="Blues", ax=count_ax,
+        colorbar=True, im_kw={"norm": LogNorm(vmin=1, vmax=max(len(gold), 2))},
     )
-    # A fixed 0-1 color scale keeps the matrices of different methods comparable.
-    display.im_.set_clim(0, 1)
-    ax.grid(False)
-    ax.set_xlabel("Predicted label")
-    ax.set_ylabel("Gold label")
-    ax.set_title(title)
+    readable_text(counts)
+    normalized = ConfusionMatrixDisplay.from_predictions(
+        gold, pred, labels=list(LABELS), normalize="true", values_format=".2f",
+        cmap="Blues", ax=norm_ax, colorbar=True,
+    )
+    normalized.im_.set_clim(0, 1)
+    readable_text(normalized)
+    for ax, panel in ((count_ax, "Counts (log color scale)"), (norm_ax, "Share of each gold row")):
+        ax.grid(False)
+        ax.set_xlabel("Predicted label")
+        ax.set_ylabel("Gold label")
+        ax.set_title(panel)
+    fig.suptitle(title)
     return fig
+
+
+def readable_text(display: ConfusionMatrixDisplay) -> None:
+    """Color each cell's number white on dark cells and dark on light ones.
+
+    sklearn picks text colors on a linear scale, which is wrong once the image uses a log norm.
+    """
+    image = display.im_
+    for (row, col), text in np.ndenumerate(display.text_):
+        shade = image.norm(display.confusion_matrix[row, col])
+        text.set_color("white" if np.ma.filled(shade, 0) > 0.6 else TEXT_COLOR)
 
 
 def plot_per_class_f1(seed_summary: pd.DataFrame, styles: dict[Key, dict[str, str]]) -> Figure:

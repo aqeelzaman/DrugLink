@@ -1,4 +1,5 @@
-"""Build the final comparison tables: main scores, per-class F1, significance, and cost.
+"""Build the final comparison tables: main scores, detection and typing, per-class and per-source
+scores, micro-F1 confidence intervals, significance tests, and cost.
 
 Each table is kept numeric for the CSV files and turned into readable strings for markdown.
 A missing value, such as the std of a single-seed method, is shown as "-".
@@ -12,14 +13,20 @@ import pandas as pd
 from druglink.config import load_config
 from druglink.data.loaders import load_split
 from druglink.eval.aggregate import aggregate_seeds, discover_predictions, score_all
+from druglink.eval.bootstrap import bootstrap_tables
 from druglink.eval.cost import COST_COLUMNS, add_cost, aggregate_cost, load_runs
 from druglink.eval.predictions import predictions_dir
 from druglink.eval.significance import ALPHA, compare_all, summarize_comparisons
+from druglink.eval.sources import score_by_source, source_table
 from druglink.labels import POSITIVE_LABELS
 
 MISSING = "-"
 KEYS: list[str] = ["method", "setting"]
-MAIN_METRICS: tuple[str, ...] = ("micro_precision", "micro_recall", "micro_f1", "macro_f1")
+MAIN_METRICS: tuple[str, ...] = ("micro_precision", "micro_recall", "micro_f1", "macro_f1", "mcc")
+# Detection asks "does the pair interact?"; type accuracy scores the type of pairs found by both.
+DETECTION_METRICS: tuple[str, ...] = (
+    "detection_precision", "detection_recall", "detection_f1", "type_accuracy", "micro_f1",
+)
 P_VALUE_COLUMNS: tuple[str, ...] = ("p_value", "p_holm", "max_p_holm")
 
 
@@ -73,13 +80,19 @@ def to_markdown(
 
 
 def main_table(seed_summary: pd.DataFrame, cost_summary: pd.DataFrame) -> pd.DataFrame:
-    """Return micro P/R/F1 and macro F1 (mean and std over seeds) with GPU hours and cost."""
+    """Return micro P/R/F1, macro F1, and MCC (mean and std over seeds) with GPU hours and cost."""
     stats = [f"{m}_{s}" for m in MAIN_METRICS for s in ("mean", "std")]
     table = seed_summary[[*KEYS, *stats, "n_seeds"]]
     cost = cost_summary[[*KEYS, "gpu_hours", "cost_usd"]]
     # A left join keeps methods whose run metadata is missing; their cost shows as "-".
     merged = table.merge(cost, on=KEYS, how="left")
     return merged.astype({"gpu_hours": float, "cost_usd": float})
+
+
+def detection_table(seed_summary: pd.DataFrame) -> pd.DataFrame:
+    """Return detection P/R/F1, type accuracy on detected pairs, and micro-F1 (mean and std)."""
+    stats = [f"{m}_{s}" for m in DETECTION_METRICS for s in ("mean", "std")]
+    return seed_summary[[*KEYS, *stats, "n_seeds"]]
 
 
 def per_class_table(seed_summary: pd.DataFrame) -> pd.DataFrame:
@@ -95,7 +108,7 @@ def per_class_headers(gold_df: pd.DataFrame) -> dict[str, str]:
 
 
 def significance_table(results: pd.DataFrame) -> pd.DataFrame:
-    """Return one row per McNemar comparison with a significance flag after Holm correction."""
+    """Return one row per comparison with a significance flag after Holm correction."""
     if results.empty:
         return results
     return results.assign(significant_holm=results["p_holm"] < ALPHA)
@@ -117,11 +130,18 @@ def build_tables(split: str, config_path: str | Path | None = None) -> dict[str,
     runs = load_runs(config["paths"]["runs_dir"])
     cost = cost_table(runs[runs["split"] == split], config)
     results = compare_all(predictions, gold_df)
+    boot = bootstrap_tables(predictions, gold_df, config)
+    f1_tests = boot["significance_f1"]
     return {
         "main_table": main_table(seed_summary, cost),
+        "detection": detection_table(seed_summary),
         "per_class": per_class_table(seed_summary),
+        "per_source": source_table(score_by_source(predictions, gold_df), gold_df),
+        "f1_ci": boot["f1_ci"],
         "significance": significance_table(results),
         "significance_summary": summarize_comparisons(results) if not results.empty else results,
+        "significance_f1": significance_table(f1_tests),
+        "significance_f1_summary": summarize_comparisons(f1_tests) if not f1_tests.empty else f1_tests,
         "cost": cost,
     }
 

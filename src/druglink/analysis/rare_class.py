@@ -13,6 +13,7 @@ from druglink.data.loaders import load_split
 from druglink.eval.aggregate import discover_predictions
 from druglink.eval.metrics import align, confusion, per_class_scores
 from druglink.eval.predictions import predictions_dir, read_predictions
+from druglink.eval.sources import ALL_SOURCES, source_masks
 from druglink.eval.tables import to_markdown
 from druglink.eval.validate import check_predictions
 from druglink.labels import LABELS
@@ -21,19 +22,10 @@ from druglink.logging_utils import get_logger
 logger = get_logger(__name__)
 
 RARE_LABEL = "int"
-ALL_SOURCES = "all"
 KEYS: list[str] = ["method", "setting"]
 # Gold int row: what int pairs were predicted as. Predicted int column: where int predictions came from.
 DIRECTIONS: tuple[str, ...] = ("gold_int", "pred_int")
 COUNT_FORMATS: dict[str, str] = {label: ".1f" for label in (*LABELS, "total")}
-
-
-def source_masks(gold_df: pd.DataFrame) -> dict[str, pd.Series]:
-    """Return a positional boolean mask for all pairs and for each source, in that order."""
-    source = gold_df["source"].reset_index(drop=True)
-    masks = {ALL_SOURCES: pd.Series(True, index=source.index)}
-    masks.update({name: source == name for name in sorted(source.unique())})
-    return masks
 
 
 def label_frequency(df: pd.DataFrame, prefix: str) -> pd.DataFrame:
