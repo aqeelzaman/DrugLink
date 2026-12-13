@@ -1,0 +1,27 @@
+| method_a   | setting_a   |   seed_a | method_b   | setting_b   |   seed_b |   f1_a |   f1_b |   f1_diff |   diff_ci_low |   diff_ci_high |   p_value |   p_holm |   significant_holm |
+|:-----------|:------------|---------:|:-----------|:------------|---------:|-------:|-------:|----------:|--------------:|---------------:|----------:|---------:|-------------------:|
+| baseline   | allnone     |        0 | baseline   | majoritypos |        0 | 0.0000 | 0.1075 |   -0.1075 |       -0.1181 |        -0.0973 |    0.0001 |   0.0025 |               True |
+| baseline   | allnone     |        0 | baseline   | random      |       42 | 0.0000 | 0.0375 |   -0.0375 |       -0.0503 |        -0.0258 |    0.0002 |   0.0025 |               True |
+| baseline   | allnone     |        0 | llama3-8b  | fewshot5    |        0 | 0.0000 | 0.3484 |   -0.3484 |       -0.3670 |        -0.3297 |    0.0001 |   0.0025 |               True |
+| baseline   | allnone     |        0 | llama3-8b  | zeroshot    |        0 | 0.0000 | 0.3375 |   -0.3375 |       -0.3564 |        -0.3188 |    0.0001 |   0.0025 |               True |
+| baseline   | allnone     |        0 | pubmedbert | finetune    |        1 | 0.0000 | 0.8307 |   -0.8307 |       -0.8510 |        -0.8100 |    0.0001 |   0.0025 |               True |
+| baseline   | allnone     |        0 | pubmedbert | finetune    |        2 | 0.0000 | 0.8279 |   -0.8279 |       -0.8484 |        -0.8062 |    0.0001 |   0.0025 |               True |
+| baseline   | allnone     |        0 | pubmedbert | finetune    |        3 | 0.0000 | 0.8294 |   -0.8294 |       -0.8496 |        -0.8077 |    0.0001 |   0.0025 |               True |
+| baseline   | majoritypos |        0 | baseline   | random      |       42 | 0.1075 | 0.0375 |    0.0700 |        0.0543 |         0.0854 |    0.0001 |   0.0025 |               True |
+| baseline   | majoritypos |        0 | llama3-8b  | fewshot5    |        0 | 0.1075 | 0.3484 |   -0.2408 |       -0.2580 |        -0.2237 |    0.0001 |   0.0025 |               True |
+| baseline   | majoritypos |        0 | llama3-8b  | zeroshot    |        0 | 0.1075 | 0.3375 |   -0.2300 |       -0.2483 |        -0.2116 |    0.0001 |   0.0025 |               True |
+| baseline   | majoritypos |        0 | pubmedbert | finetune    |        1 | 0.1075 | 0.8307 |   -0.7232 |       -0.7446 |        -0.7010 |    0.0001 |   0.0025 |               True |
+| baseline   | majoritypos |        0 | pubmedbert | finetune    |        2 | 0.1075 | 0.8279 |   -0.7204 |       -0.7422 |        -0.6974 |    0.0001 |   0.0025 |               True |
+| baseline   | majoritypos |        0 | pubmedbert | finetune    |        3 | 0.1075 | 0.8294 |   -0.7219 |       -0.7429 |        -0.6993 |    0.0001 |   0.0025 |               True |
+| baseline   | random      |       42 | llama3-8b  | fewshot5    |        0 | 0.0375 | 0.3484 |   -0.3108 |       -0.3322 |        -0.2897 |    0.0001 |   0.0025 |               True |
+| baseline   | random      |       42 | llama3-8b  | zeroshot    |        0 | 0.0375 | 0.3375 |   -0.3000 |       -0.3214 |        -0.2786 |    0.0001 |   0.0025 |               True |
+| baseline   | random      |       42 | pubmedbert | finetune    |        1 | 0.0375 | 0.8307 |   -0.7932 |       -0.8164 |        -0.7686 |    0.0001 |   0.0025 |               True |
+| baseline   | random      |       42 | pubmedbert | finetune    |        2 | 0.0375 | 0.8279 |   -0.7904 |       -0.8144 |        -0.7646 |    0.0001 |   0.0025 |               True |
+| baseline   | random      |       42 | pubmedbert | finetune    |        3 | 0.0375 | 0.8294 |   -0.7919 |       -0.8155 |        -0.7670 |    0.0001 |   0.0025 |               True |
+| llama3-8b  | fewshot5    |        0 | llama3-8b  | zeroshot    |        0 | 0.3484 | 0.3375 |    0.0108 |        0.0016 |         0.0202 |    0.0243 |   0.0243 |               True |
+| llama3-8b  | fewshot5    |        0 | pubmedbert | finetune    |        1 | 0.3484 | 0.8307 |   -0.4824 |       -0.5053 |        -0.4593 |    0.0001 |   0.0025 |               True |
+| llama3-8b  | fewshot5    |        0 | pubmedbert | finetune    |        2 | 0.3484 | 0.8279 |   -0.4796 |       -0.5023 |        -0.4561 |    0.0001 |   0.0025 |               True |
+| llama3-8b  | fewshot5    |        0 | pubmedbert | finetune    |        3 | 0.3484 | 0.8294 |   -0.4811 |       -0.5040 |        -0.4582 |    0.0001 |   0.0025 |               True |
+| llama3-8b  | zeroshot    |        0 | pubmedbert | finetune    |        1 | 0.3375 | 0.8307 |   -0.4932 |       -0.5160 |        -0.4700 |    0.0001 |   0.0025 |               True |
+| llama3-8b  | zeroshot    |        0 | pubmedbert | finetune    |        2 | 0.3375 | 0.8279 |   -0.4904 |       -0.5128 |        -0.4669 |    0.0001 |   0.0025 |               True |
+| llama3-8b  | zeroshot    |        0 | pubmedbert | finetune    |        3 | 0.3375 | 0.8294 |   -0.4919 |       -0.5150 |        -0.4687 |    0.0001 |   0.0025 |               True |
