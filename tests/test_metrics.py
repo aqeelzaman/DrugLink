@@ -1,5 +1,7 @@
 """Tests for micro/macro F1, per-class scores, accuracy, and the confusion matrix."""
 
+import math
+
 import pandas as pd
 import pytest
 
@@ -55,3 +57,24 @@ def test_align_matches_by_pair_id() -> None:
     assert pred.tolist() == ["advise", "none"]
     with pytest.raises(ValueError):
         align(gold_df, preds.iloc[:1])
+
+
+def test_detection_and_type_accuracy_hand_computed() -> None:
+    # Detection: gold positives 4, predicted positives 4, both positive 3 -> P = R = F1 = 3/4.
+    # Typing on those 3 pairs (mechanism, effect, int->effect): 2 of 3 correct.
+    metrics = compute_metrics(GOLD, PRED)
+    assert metrics["detection_precision"] == pytest.approx(0.75)
+    assert metrics["detection_recall"] == pytest.approx(0.75)
+    assert metrics["detection_f1"] == pytest.approx(0.75)
+    assert metrics["type_accuracy"] == pytest.approx(2 / 3)
+
+
+def test_type_accuracy_is_nan_without_detected_pairs() -> None:
+    metrics = compute_metrics(GOLD, ["none"] * len(GOLD))
+    assert math.isnan(metrics["type_accuracy"])
+    assert metrics["detection_f1"] == 0.0
+
+
+def test_mcc_is_one_for_perfect_and_zero_for_constant() -> None:
+    assert compute_metrics(GOLD, GOLD)["mcc"] == pytest.approx(1.0)
+    assert compute_metrics(GOLD, ["effect"] * len(GOLD))["mcc"] == 0.0

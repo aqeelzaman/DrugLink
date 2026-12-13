@@ -2,3 +2,6 @@ method,setting,train_time_sec,infer_time_sec,gpu_hours,cost_usd,infer_sec_per_1k
 baseline,allnone,0.0,0.0,0.0,0.0,0.0,1,cpu
 baseline,majoritypos,0.0,0.0,0.0,0.0,0.0,1,cpu
 baseline,random,0.0,0.0,0.0,0.0,0.0,1,cpu
+llama3-8b,fewshot5,0.0,4380.0,1.2166666666666666,0.0,766.2701189643108,1,1x T4 16GB
+llama3-8b,zeroshot,0.0,2212.0,0.6144444444444445,0.0,386.98390482855143,1,1x T4 16GB
+pubmedbert,finetune,964.0739549001058,6.871991237004598,0.26970720726030845,0.0,1.2022377951372636,3,1x T4 16GB

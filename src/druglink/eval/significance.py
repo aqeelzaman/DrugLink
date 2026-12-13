@@ -1,6 +1,8 @@
 """McNemar's test between prediction files, with Holm correction across all comparisons."""
 
+from collections.abc import Iterable, Iterator
 from itertools import combinations, product
+from typing import Any
 
 import pandas as pd
 from statsmodels.stats.contingency_tables import mcnemar
@@ -53,20 +55,50 @@ def mcnemar_from_correctness(
     }
 
 
-def load_correctness(predictions: pd.DataFrame, gold_df: pd.DataFrame) -> dict[str, pd.Series]:
-    """Read every listed prediction file and return its correctness, keyed by path.
+def load_valid_predictions(predictions: pd.DataFrame, gold_df: pd.DataFrame) -> dict[str, pd.DataFrame]:
+    """Read every listed prediction file and return the valid ones, keyed by path.
 
     Files that fail validation are skipped with a warning.
     """
-    correct = {}
+    valid = {}
     for path in predictions["path"]:
         preds = read_predictions(path)
         problems = check_predictions(preds, gold_df)
         if problems:
             logger.warning("Skipping %s: %s", path, "; ".join(problems))
             continue
-        correct[path] = correctness(gold_df, preds)
-    return correct
+        valid[path] = preds
+    return valid
+
+
+def load_correctness(predictions: pd.DataFrame, gold_df: pd.DataFrame) -> dict[str, pd.Series]:
+    """Return the correctness of every valid listed file, keyed by path."""
+    return {path: correctness(gold_df, preds)
+            for path, preds in load_valid_predictions(predictions, gold_df).items()}
+
+
+def file_pairs(predictions: pd.DataFrame, valid: Iterable[str]) -> Iterator[tuple[Any, Any]]:
+    """Yield every pair of files from different (method, setting) groups, seed by seed.
+
+    Only files whose path is in ``valid`` are paired.
+    """
+    files = predictions[predictions["path"].isin(list(valid))]
+    groups = {key: group for key, group in files.groupby(["method", "setting"], sort=True)}
+    for key_a, key_b in combinations(groups, 2):
+        yield from product(groups[key_a].itertuples(), groups[key_b].itertuples())
+
+
+def pair_keys(file_a: Any, file_b: Any) -> dict[str, str | int]:
+    """Return the method, setting, and seed of both files in a comparison row."""
+    return {"method_a": file_a.method, "setting_a": file_a.setting, "seed_a": file_a.seed,
+            "method_b": file_b.method, "setting_b": file_b.setting, "seed_b": file_b.seed}
+
+
+def add_holm(results: pd.DataFrame) -> pd.DataFrame:
+    """Add Holm-corrected p-values across all rows; an empty table is returned unchanged."""
+    if results.empty:
+        return results
+    return results.assign(p_holm=multipletests(results["p_value"], alpha=ALPHA, method="holm")[1])
 
 
 def compare_all(predictions: pd.DataFrame, gold_df: pd.DataFrame) -> pd.DataFrame:
@@ -76,22 +108,12 @@ def compare_all(predictions: pd.DataFrame, gold_df: pd.DataFrame) -> pd.DataFram
     Holm correction is applied across all rows together.
     """
     correct = load_correctness(predictions, gold_df)
-    files = predictions[predictions["path"].isin(correct)]
-    groups = {key: group for key, group in files.groupby(["method", "setting"], sort=True)}
-
-    rows = []
-    for key_a, key_b in combinations(groups, 2):
-        for file_a, file_b in product(groups[key_a].itertuples(), groups[key_b].itertuples()):
-            rows.append({
-                "method_a": file_a.method, "setting_a": file_a.setting, "seed_a": file_a.seed,
-                "method_b": file_b.method, "setting_b": file_b.setting, "seed_b": file_b.seed,
-                **mcnemar_from_correctness(correct[file_a.path], correct[file_b.path]),
-            })
-    results = pd.DataFrame(rows)
-    if results.empty:
-        return results
-    results["p_holm"] = multipletests(results["p_value"], alpha=ALPHA, method="holm")[1]
-    return results
+    rows = [
+        {**pair_keys(file_a, file_b),
+         **mcnemar_from_correctness(correct[file_a.path], correct[file_b.path])}
+        for file_a, file_b in file_pairs(predictions, correct)
+    ]
+    return add_holm(pd.DataFrame(rows))
 
 
 def summarize_comparisons(results: pd.DataFrame) -> pd.DataFrame:
