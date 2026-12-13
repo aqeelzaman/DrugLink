@@ -1,0 +1,37 @@
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+Loading weights:   0%|          | 0/199 [00:00<?, ?it/s]Loading weights: 100%|██████████| 199/199 [00:00<00:00, 7070.63it/s]
+[transformers] [1mBertForSequenceClassification LOAD REPORT[0m from: microsoft/BiomedNLP-BiomedBERT-base-uncased-abstract-fulltext
+Key                                        | Status     | 
+-------------------------------------------+------------+-
+cls.predictions.decoder.weight             | UNEXPECTED | 
+cls.predictions.bias                       | UNEXPECTED | 
+cls.predictions.transform.LayerNorm.bias   | UNEXPECTED | 
+cls.predictions.decoder.bias               | UNEXPECTED | 
+cls.predictions.transform.dense.bias       | UNEXPECTED | 
+cls.seq_relationship.weight                | UNEXPECTED | 
+cls.predictions.transform.dense.weight     | UNEXPECTED | 
+cls.seq_relationship.bias                  | UNEXPECTED | 
+cls.predictions.transform.LayerNorm.weight | UNEXPECTED | 
+classifier.weight                          | MISSING    | 
+classifier.bias                            | MISSING    | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+- MISSING:	those params were newly initialized because missing from the checkpoint. Consider training on your downstream task.
+[transformers] The new embeddings will be initialized from a multivariate normal distribution that has old embeddings' mean and covariance. As described in this article: https://nlp.stanford.edu/~johnhew/vocab-expansion.html. To disable this, use `mean_resizing=False`
+epoch 1: loss 0.470 | dev micro-F1 (4 positive labels) 0.8385
+epoch 2: loss 0.172 | dev micro-F1 (4 positive labels) 0.8413
+epoch 3: loss 0.085 | dev micro-F1 (4 positive labels) 0.8395
+train time: 963s | best dev micro-F1: 0.8413
+              precision    recall  f1-score   support
+
+   mechanism       0.85      0.80      0.82       132
+      effect       0.90      0.83      0.86       169
+      advise       0.76      0.89      0.82        83
+         int       0.94      0.88      0.91        17
+        none       0.98      0.98      0.98      2345
+
+    accuracy                           0.96      2746
+   macro avg       0.88      0.88      0.88      2746
+weighted avg       0.96      0.96      0.96      2746
+
