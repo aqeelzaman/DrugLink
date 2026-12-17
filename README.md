@@ -101,6 +101,19 @@ This also writes `results/annotation_sheet.csv` for hand labeling. Use the categ
 
 Each step can also be run on its own: `compare.py`, `analyze_rare_class.py` (both take `--split dev`), and `make_figures.py`.
 
+## Demo
+
+`demo.py` is a web demo of the fine-tuned PubMedBERT model. Enter two drug names, and it searches PubMed for sentences that mention both drugs, marks them with the same entity tags used in training, and labels each sentence with the model.
+
+```bash
+pip install -e ".[bert]" gradio requests
+python demo.py
+```
+
+Open the link it prints (usually http://127.0.0.1:7860). The first run downloads the model from Hugging Face ([`saniaanwar/druglink-pubmedbert`](https://huggingface.co/saniaanwar/druglink-pubmedbert), about 440 MB), so it takes a minute; later searches are fast.
+
+The demo labels what each sentence says. It is a research demo, not medical advice.
+
 ## Output files
 
 All tables are written as markdown, and the main ones also as CSV. A std shown as `-` means the method has a single seed. Dev versions get a `_dev` suffix.
@@ -136,5 +149,5 @@ Baseline predictions for comparison (all-`none`, always-`effect`, random) come f
 | Member | Owns | Folder |
 |---|---|---|
 | Aqeel | Data pipeline, shared formats, evaluation, significance tests, cost tables, error analysis tooling | `src/druglink/`, `scripts/`, `tests/`, `data/`, `results/` |
-| Sania | PubMedBERT fine-tuning | `bert/` |
+| Sania | PubMedBERT fine-tuning, demo | `bert/`, `demo.py` |
 | Ishwarya | LLM prompting | `llm/` |
