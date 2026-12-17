@@ -1,3 +1,5 @@
+# Fine-tune PubMedBERT to classify drug pairs into 5 DDI labels (DDI 2013 corpus)
+
 import argparse, time
 import numpy as np, torch
 import pandas as pd
@@ -12,7 +14,7 @@ from druglink.data.marking import mark_entities
 from pathlib import Path
 
 MODEL = "microsoft/BiomedNLP-BiomedBERT-base-uncased-abstract-fulltext"
-POSITIVE = ["mechanism", "effect", "advise", "int"]
+POSITIVE = ["mechanism", "effect", "advise", "int"] # micro-F1 is computed over these ("none" left out)
 
 p = argparse.ArgumentParser()
 p.add_argument("--epochs", type=int, default=3)
@@ -30,10 +32,12 @@ args = p.parse_args()
 if args.predict_test and not args.hardware:
     p.error("--predict_test needs --hardware")
 
-set_seed(args.seed)
+set_seed(args.seed) # makes runs repeatable
 device = "cuda" if torch.cuda.is_available() else "mps" if torch.backends.mps.is_available() else "cpu"
 label2id, id2label = load_label_maps()
 pos_ids = [label2id[l] for l in POSITIVE]
+
+# Adds the entity markers as special tokens so they're never split into sub-words
 
 tok = AutoTokenizer.from_pretrained(MODEL)
 tok.add_special_tokens({"additional_special_tokens": ["<e1>", "</e1>", "<e2>", "</e2>"]})
@@ -41,10 +45,12 @@ model = AutoModelForSequenceClassification.from_pretrained(MODEL, num_labels=len
 model.resize_token_embeddings(len(tok))
 model.to(device)
 
+# For each item - a sentence with both drugs tagged (<e1>, <e2>), tokenized, plus its label id
+
 class PairDS(Dataset):
     def __init__(self, df):
         texts = [mark_entities(r.sentence, r.e1_span, r.e2_span, "tags") for r in df.itertuples()]
-        enc = tok(texts, truncation=True, max_length=512)
+        enc = tok(texts, truncation=True, max_length=512) # fits every sentence
         self.items = [{"input_ids": enc["input_ids"][i], "attention_mask": enc["attention_mask"][i],
                        "labels": label2id[l]} for i, l in enumerate(df["label"])]
     def __len__(self): return len(self.items)
@@ -58,6 +64,8 @@ dev_df = subsample(load_split("dev"), args.dev_limit)
 collate = DataCollatorWithPadding(tok)
 train_dl = DataLoader(PairDS(train_df), batch_size=args.bs, shuffle=True, collate_fn=collate)
 dev_dl = DataLoader(PairDS(dev_df), batch_size=64, collate_fn=collate)
+
+# Class weights to make rare labels get a higher weight
 
 weights = None
 if args.class_weights: 
@@ -74,6 +82,8 @@ ckpt = Path("bert/checkpoints") / f"best_seed{args.seed}{'_cw' if args.class_wei
 ckpt.parent.mkdir(parents=True, exist_ok=True)
 scaler = torch.amp.GradScaler("cuda", enabled=use_amp)
 
+# Returns gold (correct) and predicted label ids for every pair in the loader
+
 def evaluate(dl=dev_dl):
     model.eval(); preds, golds = [], []
     with torch.no_grad():
@@ -83,6 +93,8 @@ def evaluate(dl=dev_dl):
                 logits = model(input_ids=b["input_ids"], attention_mask=b["attention_mask"]).logits
             preds += logits.argmax(-1).tolist(); golds += b["labels"].tolist()
     return golds, preds
+
+# Training loop - after each epoch, score on dev and keep the best checkpoint
 
 best, bad, t0 = -1.0, 0, time.time()
 for epoch in range(args.epochs):
@@ -115,6 +127,8 @@ golds, preds = evaluate()
 names = [id2label[i] for i in range(len(label2id))]
 print(classification_report(golds, preds, labels=list(range(len(label2id))), target_names=names, zero_division=0))
 
+# Final run - write test/dev predictions and run metadata
+
 if args.predict_test:
     paths = load_config()["paths"]
     stem = f"pubmedbert_finetune_seed{args.seed}"
@@ -126,6 +140,7 @@ if args.predict_test:
         pd.DataFrame({"pair_id": dev_df["pair_id"], "pred": [id2label[i] for i in preds]}) \
             .to_csv(Path(paths["dev_preds_dir"]) / f"{stem}.csv", index=False)
 
+    # test predictions, timed for the cost table
     test_df = load_split("test")
     test_dl = DataLoader(PairDS(test_df), batch_size=64, collate_fn=collate)
     t1 = time.time()
